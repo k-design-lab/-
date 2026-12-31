@@ -127,6 +127,12 @@
       margin-top: 2px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .icon-btn {
       width: 36px;
       height: 36px;
@@ -306,7 +312,7 @@
       padding: 16px;
     }
 
-    /* Goal Section */
+    /* Goal Section & Pace Feedback */
     .goal-empty {
       display: flex;
       align-items: center;
@@ -446,6 +452,63 @@
       font-weight: 700;
     }
 
+    /* Pace Feedback Box */
+    .pace-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-pure);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .pace-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .pace-box.good {
+      background: rgba(37, 122, 82, 0.08);
+      border-color: rgba(37, 122, 82, 0.3);
+    }
+    .pace-box.good .pace-dot { background: var(--income); }
+    .pace-box.good .pace-status { color: var(--income); }
+
+    .pace-box.warn {
+      background: rgba(232, 111, 30, 0.1);
+      border-color: rgba(232, 111, 30, 0.38);
+    }
+    .pace-box.warn .pace-dot { background: var(--amber); }
+    .pace-box.warn .pace-status { color: #B8520E; }
+
+    .pace-box.danger {
+      background: rgba(201, 70, 43, 0.09);
+      border-color: rgba(201, 70, 43, 0.36);
+    }
+    .pace-box.danger .pace-dot { background: var(--expense); }
+    .pace-box.danger .pace-status { color: var(--expense); }
+
+    .pace-box.neutral .pace-dot { background: var(--ink-muted); }
+    .pace-box.neutral .pace-status { color: var(--ink); }
+
+    .pace-status {
+      font-weight: 800;
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .pace-detail {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+
     .goal-footer {
       display: flex;
       align-items: center;
@@ -483,6 +546,84 @@
 
     .wage-badge.done .dot {
       background: #FFF;
+    }
+
+    /* Recurring (Allowance / Fixed) Section */
+    .rec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rec-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-pure);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .rec-item:hover {
+      border-color: var(--ink);
+    }
+
+    .rec-item.paused {
+      opacity: 0.55;
+    }
+
+    .rec-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .rec-day {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      background: #EAE5DC;
+      color: var(--ink);
+      padding: 4px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .rec-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rec-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .rec-amount {
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .rec-amount.income { color: var(--income); }
+    .rec-amount.expense { color: var(--expense); }
+
+    .rec-empty {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
     }
 
     /* Wallets Grid */
@@ -734,9 +875,25 @@
       font-size: 14px;
       font-weight: 700;
       color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tx-title-text {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .tx-auto-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #E6E1D7;
+      color: var(--ink-muted);
+      flex-shrink: 0;
     }
 
     .tx-meta {
@@ -779,21 +936,21 @@
     .bottom-dock-inner {
       max-width: 560px;
       margin: 0 auto;
-      display: flex;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
     }
 
     .fab-btn {
       pointer-events: auto;
-      width: 100%;
       background: var(--charcoal);
       color: #FFF;
       border: 1px solid #2F2F36;
       border-radius: var(--radius-md);
-      padding: 14px 20px;
-      font-size: 15px;
+      padding: 13px 14px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -803,12 +960,18 @@
       transition: transform 0.1s, background 0.15s;
     }
 
-    .fab-btn:hover {
-      background: #232328;
+    .fab-btn:hover { background: #232328; }
+    .fab-btn:active { transform: scale(0.985); }
+
+    .fab-btn.secondary {
+      background: var(--surface-pure);
+      color: var(--ink);
+      border: 1.5px solid var(--charcoal);
+      box-shadow: 0 6px 16px rgba(23, 23, 26, 0.1);
     }
 
-    .fab-btn:active {
-      transform: scale(0.985);
+    .fab-btn.secondary:hover {
+      background: #F4F1EA;
     }
 
     .fab-plus {
@@ -822,6 +985,7 @@
       justify-content: center;
       font-size: 16px;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     /* Modals */
@@ -849,7 +1013,7 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface);
@@ -904,6 +1068,10 @@
       margin-bottom: 16px;
     }
 
+    .seg-tabs.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .seg-tab {
       border: none;
       background: transparent;
@@ -934,12 +1102,12 @@
       margin-bottom: 6px;
     }
 
-    .input, .select {
+    .input, .select, .textarea {
       width: 100%;
       background: var(--surface-pure);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 11px 12px;
+      padding: 10px 12px;
       font-size: 15px;
       font-family: var(--font-sans);
       color: var(--ink);
@@ -947,7 +1115,14 @@
       transition: border-color 0.15s;
     }
 
-    .input:focus, .select:focus {
+    .textarea {
+      resize: vertical;
+      min-height: 104px;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
       border-color: var(--amber);
     }
 
@@ -983,16 +1158,17 @@
     .chip-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .select-chip {
       border: 1px solid var(--border-strong);
       background: var(--surface-pure);
       color: var(--ink);
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -1054,6 +1230,18 @@
       background: var(--amber-hover);
     }
 
+    .btn-dark {
+      width: 100%;
+      background: var(--charcoal);
+      color: #FFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .btn-danger {
       width: 100%;
       background: transparent;
@@ -1109,6 +1297,70 @@
       cursor: pointer;
     }
 
+    /* Smart Memo Preview List */
+    .parsed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .parsed-card {
+      background: var(--surface-pure);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .parsed-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .parsed-check-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .parsed-raw {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .parsed-grid {
+      display: grid;
+      grid-template-columns: 82px 1fr 98px;
+      gap: 6px;
+    }
+
+    .parsed-grid-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mini-input, .mini-select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-family: var(--font-sans);
+      color: var(--ink);
+    }
+
     .toast {
       position: fixed;
       top: 72px;
@@ -1139,25 +1391,18 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <!-- Geometric Sharp Wallet + Card + Yen Coin + Rise Line SVG -->
         <svg id="brand-svg" class="brand-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="マネカン">
           <rect width="64" height="64" rx="14" fill="#17171A"/>
-          <!-- Back Card -->
           <path d="M12 24L35 16L38 25H12V24Z" fill="#303038"/>
           <rect x="16" y="21" width="14" height="2" rx="1" transform="rotate(-19 16 21)" fill="#6C6A64"/>
-          <!-- Yen Coin -->
           <circle cx="43" cy="21" r="10.5" fill="#E5A93B"/>
           <circle cx="43" cy="21" r="8.2" fill="none" stroke="#17171A" stroke-width="1.2" stroke-opacity="0.25"/>
           <path d="M39.5 16.5L43 21.2L46.5 16.5M43 21.2V26.2M39.8 22.3H46.2M39.8 24.4H46.2" stroke="#17171A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Accent Spark -->
           <line x1="55.5" y1="12.5" x2="58.5" y2="9.5" stroke="#E86F1E" stroke-width="2.2" stroke-linecap="round"/>
           <line x1="56.5" y1="18.5" x2="60" y2="17.5" stroke="#E86F1E" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Wallet Body -->
           <rect x="9" y="24" width="44" height="29" rx="5" fill="#FAF9F5"/>
-          <!-- Wallet Clasp -->
           <path d="M41 34H55V43H41C38.5 43 36.5 41 36.5 38.5C36.5 36 38.5 34 41 34Z" fill="#17171A"/>
           <circle cx="41.5" cy="38.5" r="2.2" fill="#E86F1E"/>
-          <!-- Sharp Rising Graph -->
           <rect x="15" y="43" width="4.5" height="5" rx="1" fill="#17171A"/>
           <rect x="21.5" y="39" width="4.5" height="9" rx="1" fill="#17171A"/>
           <rect x="28" y="35" width="4.5" height="13" rx="1" fill="#E86F1E"/>
@@ -1168,12 +1413,14 @@
           <span class="brand-sub">MONEY LEDGER</span>
         </div>
       </div>
-      <button class="icon-btn" id="open-settings-btn" title="設定" aria-label="設定">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <button class="icon-btn" id="open-settings-btn" title="設定" aria-label="設定">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1204,13 +1451,22 @@
       </div>
     </section>
 
-    <!-- Goal Section -->
+    <!-- Goal & Pace Advice Section -->
     <section>
       <div class="section-head">
-        <span class="section-label">TARGET GOAL</span>
+        <span class="section-label">TARGET GOAL &amp; PACE</span>
         <button class="text-btn accent" id="add-goal-btn">＋ 目標を追加</button>
       </div>
       <div class="panel" id="goal-panel"></div>
+    </section>
+
+    <!-- Recurring (Allowance / Fixed Monthly) Section -->
+    <section>
+      <div class="section-head">
+        <span class="section-label">毎月のお小遣い・固定費</span>
+        <button class="text-btn accent" id="add-rec-btn">＋ 定期を追加</button>
+      </div>
+      <div class="panel" id="recurring-panel"></div>
     </section>
 
     <!-- Wallets Section -->
@@ -1254,7 +1510,16 @@
     <div class="bottom-dock-inner">
       <button class="fab-btn" id="open-tx-btn">
         <span class="fab-plus">＋</span>
-        <span>収支・チャージを記録</span>
+        <span>収支を記録</span>
+      </button>
+      <button class="fab-btn secondary" id="open-smart-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="13" y2="17"></line>
+        </svg>
+        <span>メモ自動入力</span>
       </button>
     </div>
   </div>
@@ -1288,8 +1553,9 @@
         </div>
 
         <div class="field" id="tx-cat-wrap">
-          <label>カテゴリー</label>
+          <label>理由・カテゴリー（選択または自由入力）</label>
           <div class="chip-grid" id="tx-cat-chips"></div>
+          <input type="text" id="tx-category-input" class="input" placeholder="例：推し活、参考書、メルカリ売上など自由に入力" maxlength="24" />
         </div>
 
         <div class="field" id="tx-account-wrap">
@@ -1317,12 +1583,86 @@
             <input type="date" id="tx-date" class="input" required />
           </div>
           <div class="field">
-            <label>メモ（任意）</label>
-            <input type="text" id="tx-memo" class="input" placeholder="ランチ、映画など" maxlength="40" />
+            <label>詳細メモ（任意）</label>
+            <input type="text" id="tx-memo" class="input" placeholder="店名や詳しい内容" maxlength="40" />
           </div>
         </div>
 
         <button type="submit" class="btn-primary">この内容で記録する</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Smart Memo Auto Input -->
+  <div class="modal-backdrop" id="modal-smart">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title">メモから自動入力</h2>
+        <button class="close-btn" data-close="modal-smart">&times;</button>
+      </div>
+      <div class="field">
+        <label>メモをそのまま入力・貼り付け（改行で複数まとめてOK）</label>
+        <textarea id="smart-memo-input" class="textarea" placeholder="例：&#10;ラーメン 950円&#10;バイト代 45000 銀行&#10;昨日 コンビニ 420 PayPay&#10;ギター弦 1200"></textarea>
+        <p class="hint">※「1万」「3,500円」「昨日」「12/25」、登録済みの口座名などを自動で読み取ります。</p>
+      </div>
+      <button type="button" class="btn-dark" id="smart-parse-btn">メモを解析して確認する</button>
+
+      <div id="smart-result-wrap" style="display:none;">
+        <div class="divider"></div>
+        <div style="font-size:12px; font-weight:700; color:var(--ink-muted); margin-bottom:4px;">
+          解析結果（内容の修正もできます）
+        </div>
+        <div class="parsed-list" id="smart-parsed-list"></div>
+        <button type="button" class="btn-primary" id="smart-commit-btn">チェックした項目をまとめて記録</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Recurring (Allowance / Fixed) -->
+  <div class="modal-backdrop" id="modal-recurring">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="rec-modal-title">毎月の定額収支を設定</h2>
+        <button class="close-btn" data-close="modal-recurring">&times;</button>
+      </div>
+      <div class="seg-tabs cols-2">
+        <button type="button" class="seg-tab active" data-rec-type="income">毎月入る（お小遣い等）</button>
+        <button type="button" class="seg-tab" data-rec-type="expense">毎月払う（固定費等）</button>
+      </div>
+      <form id="rec-form">
+        <input type="hidden" id="rec-id" />
+        <div class="field">
+          <label>理由・名前</label>
+          <input type="text" id="rec-title" class="input" placeholder="例：お小遣い、スマホ代、Spotify" required maxlength="24" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>毎月の金額（円）</label>
+            <input type="number" inputmode="numeric" id="rec-amount" class="input" placeholder="5000" min="1" required />
+          </div>
+          <div class="field">
+            <label>毎月の反映日</label>
+            <select id="rec-day" class="select"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label id="rec-acc-label">入金先の口座</label>
+          <select id="rec-account" class="select"></select>
+        </div>
+        <div class="field" id="rec-apply-now-wrap">
+          <label class="checkbox-item">
+            <input type="checkbox" id="rec-apply-now" checked />
+            <span>今月の反映日を過ぎている場合、今月分もすぐ記録する</span>
+          </label>
+        </div>
+        <div class="field" id="rec-enabled-wrap" style="display:none;">
+          <label class="checkbox-item">
+            <input type="checkbox" id="rec-enabled" checked />
+            <span>自動反映を有効にする</span>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">保存する</button>
+        <button type="button" class="btn-danger" id="delete-rec-btn" style="display:none;">この定期設定を削除</button>
       </form>
     </div>
   </div>
@@ -1472,6 +1812,11 @@
           <input type="number" inputmode="numeric" id="setting-wage" class="input" placeholder="例：1100" min="0" />
           <p class="hint">設定すると、目標カードに「バイトあと約◯時間で達成」が表示されます。</p>
         </div>
+        <div class="field">
+          <label>1ヶ月の支出目安・上限（円・任意）</label>
+          <input type="number" inputmode="numeric" id="setting-budget" class="input" placeholder="例：15000（空欄なら収入から自動判定）" min="0" />
+          <p class="hint">設定すると、今月の日割りペースと比べて「使いすぎ / いい調子」をより正確に判定します。</p>
+        </div>
         <button type="submit" class="btn-primary">設定を保存</button>
       </form>
 
@@ -1497,8 +1842,8 @@
     (function () {
       const STORAGE_KEY = 'manekan_gh_v1';
 
-      const EXPENSE_CATS = ['食事', '遊び', '買い物', '交通', 'その他'];
-      const INCOME_CATS = ['バイト代', 'おこづかい', '臨時収入', 'その他'];
+      const DEFAULT_EXPENSE_CATS = ['食事', '遊び', '買い物', '交通', 'その他'];
+      const DEFAULT_INCOME_CATS = ['バイト代', 'おこづかい', '臨時収入', 'その他'];
 
       const TYPE_LABELS = {
         cash: '現金',
@@ -1516,7 +1861,9 @@
           goals: [],
           activeGoalId: null,
           transactions: [],
-          hourlyWage: 0
+          recurring: [],
+          hourlyWage: 0,
+          monthlyBudget: 0
         };
       }
 
@@ -1533,7 +1880,9 @@
             goals: Array.isArray(parsed.goals) ? parsed.goals : [],
             activeGoalId: parsed.activeGoalId || null,
             transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-            hourlyWage: Number(parsed.hourlyWage) || 0
+            recurring: Array.isArray(parsed.recurring) ? parsed.recurring : [],
+            hourlyWage: Number(parsed.hourlyWage) || 0,
+            monthlyBudget: Number(parsed.monthlyBudget) || 0
           };
         } catch (e) {
           return getDefaultState();
@@ -1545,7 +1894,8 @@
       let viewYear = now.getFullYear();
       let viewMonth = now.getMonth() + 1;
       let currentTxType = 'expense';
-      let selectedCategory = EXPENSE_CATS[0];
+      let currentRecType = 'income';
+      let parsedMemoItems = [];
 
       function saveState() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1568,12 +1918,15 @@
           .replace(/'/g, '&#39;');
       }
 
-      function todayStr() {
-        const d = new Date();
+      function formatDateYMD(d) {
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, '0');
         const day = String(d.getDate()).padStart(2, '0');
         return `${y}-${m}-${day}`;
+      }
+
+      function todayStr() {
+        return formatDateYMD(new Date());
       }
 
       function showToast(msg) {
@@ -1581,10 +1934,10 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
       }
 
-      /* Generate Favicon & iOS Home Screen Icon from inline SVG */
+      /* Favicon & iOS Home Screen Icon */
       function initAppIcons() {
         const svgEl = document.getElementById('brand-svg');
         if (!svgEl) return;
@@ -1600,11 +1953,122 @@
             canvas.height = 512;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, 512, 512);
-            const pngUrl = canvas.toDataURL('image/png');
-            document.getElementById('dynamic-apple-icon').href = pngUrl;
+            document.getElementById('dynamic-apple-icon').href = canvas.toDataURL('image/png');
           } catch (e) {}
         };
         img.src = svgDataUrl;
+      }
+
+      /* Populate Recurring Day Options */
+      function initRecurringDayOptions() {
+        const sel = document.getElementById('rec-day');
+        let html = '';
+        for (let d = 1; d <= 28; d++) {
+          html += `<option value="${d}">毎月 ${d}日</option>`;
+        }
+        html += `<option value="99">毎月末日</option>`;
+        sel.innerHTML = html;
+      }
+
+      /* Core Transaction Application */
+      function applyTransactionRecord({ type, amount, category, accountId, fromAccountId, toAccountId, date, memo, isRecurring }) {
+        const amt = Math.round(Number(amount) || 0);
+        if (amt <= 0) return false;
+
+        if (type === 'transfer') {
+          const fromAcc = state.accounts.find(a => a.id === fromAccountId);
+          const toAcc = state.accounts.find(a => a.id === toAccountId);
+          if (!fromAcc || !toAcc || fromAccountId === toAccountId) return false;
+
+          fromAcc.balance -= amt;
+          if (toAcc.type === 'credit') {
+            toAcc.balance = Math.max(0, toAcc.balance - amt);
+          } else {
+            toAcc.balance += amt;
+          }
+
+          state.transactions.push({
+            id: uid('tx'),
+            type: 'transfer',
+            amount: amt,
+            fromAccountId,
+            toAccountId,
+            date: date || todayStr(),
+            memo: memo || '',
+            isRecurring: !!isRecurring,
+            createdAt: Date.now()
+          });
+          return true;
+        }
+
+        let acc = state.accounts.find(a => a.id === accountId);
+        if (!acc) acc = state.accounts[0];
+        if (!acc) return false;
+
+        if (type === 'expense') {
+          if (acc.type === 'credit') acc.balance += amt;
+          else acc.balance -= amt;
+        } else {
+          acc.balance += amt;
+        }
+
+        state.transactions.push({
+          id: uid('tx'),
+          type,
+          amount: amt,
+          category: (category || '').trim() || (type === 'expense' ? '支出' : '収入'),
+          accountId: acc.id,
+          date: date || todayStr(),
+          memo: memo || '',
+          isRecurring: !!isRecurring,
+          createdAt: Date.now()
+        });
+        return true;
+      }
+
+      /* Process Monthly Recurring Rules (Allowance / Fixed Costs) */
+      function processRecurringTransactions(silent = false) {
+        if (!state.recurring.length) return 0;
+        const nowD = new Date();
+        const y = nowD.getFullYear();
+        const m = nowD.getMonth() + 1;
+        const todayDay = nowD.getDate();
+        const lastDay = new Date(y, m, 0).getDate();
+        const currentYM = `${y}-${String(m).padStart(2, '0')}`;
+
+        let appliedCount = 0;
+
+        for (const rec of state.recurring) {
+          if (!rec.enabled) continue;
+          if (!Array.isArray(rec.appliedMonths)) rec.appliedMonths = [];
+          if (rec.appliedMonths.includes(currentYM)) continue;
+
+          const targetDay = rec.day === 99 ? lastDay : Math.min(Number(rec.day) || 1, lastDay);
+          if (todayDay >= targetDay) {
+            const txDate = `${currentYM}-${String(targetDay).padStart(2, '0')}`;
+            const ok = applyTransactionRecord({
+              type: rec.type,
+              amount: rec.amount,
+              category: rec.title,
+              accountId: rec.accountId,
+              date: txDate,
+              memo: '毎月の自動反映',
+              isRecurring: true
+            });
+            if (ok) {
+              rec.appliedMonths.push(currentYM);
+              appliedCount++;
+            }
+          }
+        }
+
+        if (appliedCount > 0) {
+          saveState();
+          if (!silent) {
+            showToast(`お小遣い・定期収支を${appliedCount}件自動反映しました`);
+          }
+        }
+        return appliedCount;
       }
 
       /* Calculations */
@@ -1612,22 +2076,27 @@
         let assetTotal = 0;
         let creditDebt = 0;
         for (const acc of state.accounts) {
-          if (acc.type === 'credit') {
-            creditDebt += Number(acc.balance) || 0;
-          } else {
-            assetTotal += Number(acc.balance) || 0;
-          }
+          if (acc.type === 'credit') creditDebt += Number(acc.balance) || 0;
+          else assetTotal += Number(acc.balance) || 0;
         }
-        return {
-          assetTotal,
-          creditDebt,
-          netTotal: assetTotal - creditDebt
-        };
+        return { assetTotal, creditDebt, netTotal: assetTotal - creditDebt };
       }
 
       function getMonthTransactions(y, m) {
         const prefix = `${y}-${String(m).padStart(2, '0')}`;
         return state.transactions.filter(t => (t.date || '').startsWith(prefix));
+      }
+
+      function getThisMonthStats() {
+        const d = new Date();
+        const txs = getMonthTransactions(d.getFullYear(), d.getMonth() + 1);
+        let inc = 0;
+        let exp = 0;
+        for (const t of txs) {
+          if (t.type === 'income') inc += Number(t.amount) || 0;
+          if (t.type === 'expense') exp += Number(t.amount) || 0;
+        }
+        return { inc, exp, diff: inc - exp };
       }
 
       function getGoalCurrentAmount(goal) {
@@ -1640,10 +2109,119 @@
         return getTotals().netTotal;
       }
 
+      /* Pace Feedback Generator */
+      function evaluatePace(activeGoal, remaining) {
+        const d = new Date();
+        const dayOfMonth = d.getDate();
+        const daysInMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        const monthProgress = dayOfMonth / daysInMonth;
+        const { inc, exp, diff } = getThisMonthStats();
+        const budget = Number(state.monthlyBudget) || 0;
+
+        // Expected monthly recurring income/expense
+        let recInc = 0;
+        let recExp = 0;
+        for (const r of state.recurring) {
+          if (!r.enabled) continue;
+          if (r.type === 'income') recInc += Number(r.amount) || 0;
+          else recExp += Number(r.amount) || 0;
+        }
+
+        if (activeGoal && remaining === 0) {
+          return {
+            level: 'good',
+            status: '目標達成！おめでとうございます',
+            detail: `今月の収支は ${diff >= 0 ? '+' : '-'}¥${formatYen(Math.abs(diff))}。欲しいものを買う準備は万端です。`
+          };
+        }
+
+        if (exp === 0 && inc === 0) {
+          return {
+            level: 'neutral',
+            status: '今月の記録がスタートしました',
+            detail: budget > 0
+              ? `今月の支出目安は ¥${formatYen(budget)} です。使った分を記録していくとペースを診断します。`
+              : '収入や支出を記録すると、目標に向けた使いすぎ・順調ペースを自動で診断します。'
+          };
+        }
+
+        // Case 1: Monthly Budget is explicitly set
+        if (budget > 0) {
+          const expectedExpByToday = Math.round(budget * monthProgress);
+          const leftBudget = budget - exp;
+          if (exp > budget) {
+            return {
+              level: 'danger',
+              status: '使いすぎです（今月の目安をオーバー）',
+              detail: `今月の支出目安 ¥${formatYen(budget)} を ¥${formatYen(exp - budget)} 超えています。目標のため少し引き締めよう。`
+            };
+          }
+          if (exp > expectedExpByToday * 1.2 && exp > budget * 0.45) {
+            return {
+              level: 'warn',
+              status: 'やや使いすぎペースです',
+              detail: `今月残り${daysInMonth - dayOfMonth + 1}日で使える目安はあと ¥${formatYen(leftBudget)} です。`
+            };
+          }
+          const etaText = (activeGoal && diff > 0)
+            ? `この貯金ペースなら約${Math.max(1, Math.ceil(remaining / diff))}ヶ月で達成見込みです。`
+            : `目安まであと ¥${formatYen(leftBudget)} の余裕があります。`;
+          return {
+            level: 'good',
+            status: 'いい調子です！順調なペース',
+            detail: etaText
+          };
+        }
+
+        // Case 2: No explicit budget -> judge by monthly income vs expense (plus recurring expected income)
+        const baseIncome = Math.max(inc, recInc);
+        if (baseIncome > 0) {
+          const spendRatio = exp / baseIncome;
+          if (exp > baseIncome) {
+            return {
+              level: 'danger',
+              status: '今月は使いすぎです（赤字ペース）',
+              detail: `収入 ¥${formatYen(baseIncome)} に対して支出が ¥${formatYen(exp - baseIncome)} 上回っています。目標が遠のく前にブレーキを！`
+            };
+          }
+          if (spendRatio >= 0.8) {
+            return {
+              level: 'warn',
+              status: '少し使いすぎ注意です',
+              detail: `今月の収入の${Math.round(spendRatio * 100)}%を使っています。目標のために残り ¥${formatYen(baseIncome - exp)} を守ろう。`
+            };
+          }
+          if (spendRatio <= 0.55) {
+            const monthlySave = Math.max(diff, baseIncome - exp);
+            const eta = (activeGoal && monthlySave > 0)
+              ? `このペースなら約${Math.max(1, Math.ceil(remaining / monthlySave))}ヶ月で目標に届きそうです。`
+              : `今月は ¥${formatYen(baseIncome - exp)} しっかり残せています。`;
+            return {
+              level: 'good',
+              status: 'かなりいい調子です！',
+              detail: eta
+            };
+          }
+          return {
+            level: 'good',
+            status: 'いい調子です（黒字キープ）',
+            detail: `今月の支出は収入の${Math.round(spendRatio * 100)}%。目標に向けて着実に進んでいます。`
+          };
+        }
+
+        // Case 3: Only expenses recorded so far this month
+        return {
+          level: 'warn',
+          status: `今月は ¥${formatYen(exp)} 使っています`,
+          detail: '収入記録がまだありません。設定から「1ヶ月の支出目安」を入れると月初から正確に判定できます。'
+        };
+      }
+
       /* Render Functions */
       function renderAll() {
         renderHero();
         renderGoals();
+        renderRecurring();
         renderWallets();
         renderBreakdown();
         renderHistory();
@@ -1661,15 +2239,7 @@
           creditPill.style.display = 'none';
         }
 
-        const nowD = new Date();
-        const thisMonthTx = getMonthTransactions(nowD.getFullYear(), nowD.getMonth() + 1);
-        let inc = 0;
-        let exp = 0;
-        for (const t of thisMonthTx) {
-          if (t.type === 'income') inc += Number(t.amount) || 0;
-          if (t.type === 'expense') exp += Number(t.amount) || 0;
-        }
-        const diff = inc - exp;
+        const { inc, exp, diff } = getThisMonthStats();
         document.getElementById('hero-month-inc').textContent = `+¥${formatYen(inc)}`;
         document.getElementById('hero-month-exp').textContent = `-¥${formatYen(exp)}`;
         document.getElementById('hero-month-diff').textContent = `${diff >= 0 ? '+' : '-'}¥${formatYen(Math.abs(diff))}`;
@@ -1678,6 +2248,7 @@
       function renderGoals() {
         const panel = document.getElementById('goal-panel');
         if (!state.goals.length) {
+          const pace = evaluatePace(null, 0);
           panel.innerHTML = `
             <div class="goal-empty">
               <div class="goal-empty-text">
@@ -1685,6 +2256,13 @@
                 あと何円・バイト何時間で届くか一目で分かります。
               </div>
               <button class="btn-outline" id="empty-goal-add-btn">目標を作る</button>
+            </div>
+            <div class="pace-box ${pace.level}">
+              <span class="pace-dot"></span>
+              <div>
+                <span class="pace-status">${escapeHtml(pace.status)}</span>
+                <span class="pace-detail">${escapeHtml(pace.detail)}</span>
+              </div>
             </div>
           `;
           document.getElementById('empty-goal-add-btn').addEventListener('click', () => openGoalModal());
@@ -1700,6 +2278,7 @@
         const target = Math.max(1, Number(activeGoal.target) || 1);
         const pct = Math.max(0, Math.min(100, Math.floor((currentAmt / target) * 100)));
         const remaining = Math.max(0, target - currentAmt);
+        const pace = evaluatePace(activeGoal, remaining);
 
         let tabsHtml = '';
         if (state.goals.length > 1) {
@@ -1726,7 +2305,7 @@
           const timeText = hrs > 0 ? (mins > 0 ? `約${hrs}時間${mins}分` : `約${hrs}時間`) : `約${mins}分`;
           badgeHtml = `<span class="wage-badge num"><span class="dot"></span>バイトあと ${timeText} で達成</span>`;
         } else {
-          badgeHtml = `<button type="button" class="text-btn" id="set-wage-shortcut">時給を設定すると残り時間を表示 →</button>`;
+          badgeHtml = `<button type="button" class="text-btn" id="set-wage-shortcut">時給・月間目安を設定 →</button>`;
         }
 
         panel.innerHTML = `
@@ -1745,6 +2324,13 @@
           <div class="goal-stats num">
             <span>現在 <strong>¥${formatYen(currentAmt)}</strong> / ¥${formatYen(target)}</span>
             <span>あと <strong>¥${formatYen(remaining)}</strong></span>
+          </div>
+          <div class="pace-box ${pace.level}">
+            <span class="pace-dot"></span>
+            <div>
+              <span class="pace-status">${escapeHtml(pace.status)}</span>
+              <span class="pace-detail">${escapeHtml(pace.detail)}</span>
+            </div>
           </div>
           <div class="goal-footer">
             ${badgeHtml}
@@ -1765,6 +2351,50 @@
 
         const wageShortcut = document.getElementById('set-wage-shortcut');
         if (wageShortcut) wageShortcut.addEventListener('click', openSettingsModal);
+      }
+
+      function renderRecurring() {
+        const panel = document.getElementById('recurring-panel');
+        if (!state.recurring.length) {
+          panel.innerHTML = `
+            <div class="rec-empty">
+              <span>毎月のお小遣いやサブスク等の定額を登録すると、指定日に自動で残高へ反映されます。</span>
+              <button type="button" class="btn-outline" id="empty-rec-add-btn">設定する</button>
+            </div>
+          `;
+          document.getElementById('empty-rec-add-btn').addEventListener('click', () => openRecurringModal());
+          return;
+        }
+
+        const accName = id => {
+          const a = state.accounts.find(x => x.id === id);
+          return a ? a.name : '現金';
+        };
+
+        const sorted = state.recurring.slice().sort((a, b) => (a.day || 1) - (b.day || 1));
+        panel.innerHTML = `<div class="rec-list">` + sorted.map(r => {
+          const dayLabel = r.day === 99 ? '月末' : `${r.day}日`;
+          const sign = r.type === 'income' ? '+' : '-';
+          return `
+            <div class="rec-item ${r.enabled ? '' : 'paused'}" data-rec-id="${r.id}">
+              <div class="rec-left">
+                <span class="rec-day">毎月${dayLabel}</span>
+                <div style="min-width:0;">
+                  <div class="rec-title">${escapeHtml(r.title)}</div>
+                  <div class="rec-meta">${escapeHtml(accName(r.accountId))}${r.enabled ? '' : ' · 停止中'}</div>
+                </div>
+              </div>
+              <div class="rec-amount ${r.type} num">${sign}¥${formatYen(r.amount)}</div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+
+        panel.querySelectorAll('[data-rec-id]').forEach(el => {
+          el.addEventListener('click', () => {
+            const rec = state.recurring.find(x => x.id === el.dataset.recId);
+            if (rec) openRecurringModal(rec);
+          });
+        });
       }
 
       function renderWallets() {
@@ -1882,12 +2512,14 @@
             meta += ` · ${t.memo}`;
           }
 
+          const autoTag = t.isRecurring ? `<span class="tx-auto-tag">定期</span>` : '';
+
           return `
             <div class="tx-item" data-tx-id="${t.id}" title="タップして削除">
               <div class="tx-left">
                 <div class="tx-badge ${t.type}">${badge}</div>
                 <div class="tx-info">
-                  <div class="tx-title">${escapeHtml(title)}</div>
+                  <div class="tx-title"><span class="tx-title-text">${escapeHtml(title)}</span>${autoTag}</div>
                   <div class="tx-meta">${escapeHtml(meta)}</div>
                 </div>
               </div>
@@ -1907,7 +2539,7 @@
         });
       }
 
-      /* Transaction Operations */
+      /* Delete Transaction */
       function deleteTransaction(txId) {
         const idx = state.transactions.findIndex(t => t.id === txId);
         if (idx === -1) return;
@@ -1940,27 +2572,44 @@
       }
 
       /* Modal Helpers */
-      function openModal(id) {
-        document.getElementById(id).classList.add('open');
-      }
-
-      function closeModal(id) {
-        document.getElementById(id).classList.remove('open');
-      }
+      function openModal(id) { document.getElementById(id).classList.add('open'); }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
       document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.dataset.close));
       });
-
       document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
         backdrop.addEventListener('click', (e) => {
           if (e.target === backdrop) backdrop.classList.remove('open');
         });
       });
 
+      /* Category Chips including Recent Custom Reasons */
+      function getCategorySuggestions(type) {
+        const defaults = type === 'expense' ? DEFAULT_EXPENSE_CATS : DEFAULT_INCOME_CATS;
+        const customSet = [];
+        for (let i = state.transactions.length - 1; i >= 0; i--) {
+          const t = state.transactions[i];
+          if (t.type === type && t.category && !defaults.includes(t.category) && !customSet.includes(t.category)) {
+            customSet.push(t.category);
+            if (customSet.length >= 4) break;
+          }
+        }
+        return [...defaults, ...customSet];
+      }
+
+      function syncCategoryChipHighlight() {
+        const val = document.getElementById('tx-category-input').value.trim();
+        document.querySelectorAll('#tx-cat-chips [data-cat]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cat === val);
+        });
+      }
+
+      document.getElementById('tx-category-input').addEventListener('input', syncCategoryChipHighlight);
+
       /* Record Transaction Modal Logic */
-      function renderTxFormUI() {
-        document.querySelectorAll('.seg-tab').forEach(tab => {
+      function renderTxFormUI(resetCategoryInput = false) {
+        document.querySelectorAll('#modal-tx .seg-tab').forEach(tab => {
           tab.classList.toggle('active', tab.dataset.txType === currentTxType);
         });
 
@@ -1983,32 +2632,31 @@
           toSelect.innerHTML = state.accounts.map(a =>
             `<option value="${a.id}">${escapeHtml(a.name)}${a.type === 'credit' ? '（未払精算）' : ''}</option>`
           ).join('');
-
-          if (state.accounts.length > 1) {
-            toSelect.selectedIndex = 1;
-          }
+          if (state.accounts.length > 1) toSelect.selectedIndex = 1;
           updateTransferHint();
         } else {
           catWrap.style.display = 'block';
           accWrap.style.display = 'block';
           trWrap.style.display = 'none';
 
-          const cats = currentTxType === 'expense' ? EXPENSE_CATS : INCOME_CATS;
-          if (!cats.includes(selectedCategory)) selectedCategory = cats[0];
+          const cats = getCategorySuggestions(currentTxType);
+          const catInput = document.getElementById('tx-category-input');
+          if (resetCategoryInput || !catInput.value.trim()) {
+            catInput.value = cats[0];
+          }
 
           const chipContainer = document.getElementById('tx-cat-chips');
           chipContainer.innerHTML = cats.map(c =>
-            `<button type="button" class="select-chip ${c === selectedCategory ? 'active' : ''}" data-cat="${c}">${c}</button>`
+            `<button type="button" class="select-chip" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
           ).join('');
 
           chipContainer.querySelectorAll('[data-cat]').forEach(btn => {
             btn.addEventListener('click', () => {
-              selectedCategory = btn.dataset.cat;
-              chipContainer.querySelectorAll('[data-cat]').forEach(b =>
-                b.classList.toggle('active', b.dataset.cat === selectedCategory)
-              );
+              catInput.value = btn.dataset.cat;
+              syncCategoryChipHighlight();
             });
           });
+          syncCategoryChipHighlight();
 
           document.getElementById('tx-account-label').textContent =
             currentTxType === 'expense' ? '支払い方法' : '入金先の口座';
@@ -2038,26 +2686,24 @@
 
       document.getElementById('open-tx-btn').addEventListener('click', () => {
         currentTxType = 'expense';
-        selectedCategory = EXPENSE_CATS[0];
         document.getElementById('tx-amount').value = '';
         document.getElementById('tx-memo').value = '';
         document.getElementById('tx-date').value = todayStr();
-        renderTxFormUI();
+        renderTxFormUI(true);
         openModal('modal-tx');
       });
 
-      document.querySelectorAll('.seg-tab').forEach(tab => {
+      document.querySelectorAll('#modal-tx .seg-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           currentTxType = tab.dataset.txType;
-          renderTxFormUI();
+          renderTxFormUI(true);
         });
       });
 
       document.querySelectorAll('[data-add]').forEach(btn => {
         btn.addEventListener('click', () => {
           const input = document.getElementById('tx-amount');
-          const cur = Number(input.value) || 0;
-          input.value = cur + Number(btn.dataset.add);
+          input.value = (Number(input.value) || 0) + Number(btn.dataset.add);
         });
       });
 
@@ -2082,61 +2728,413 @@
             showToast('移動元と移動先は別の口座を選んでください');
             return;
           }
-          const fromAcc = state.accounts.find(a => a.id === fromId);
-          const toAcc = state.accounts.find(a => a.id === toId);
-          if (!fromAcc || !toAcc) return;
-
-          fromAcc.balance -= amount;
-          if (toAcc.type === 'credit') {
-            toAcc.balance = Math.max(0, toAcc.balance - amount);
-          } else {
-            toAcc.balance += amount;
-          }
-
-          state.transactions.push({
-            id: uid('tx'),
+          applyTransactionRecord({
             type: 'transfer',
             amount,
             fromAccountId: fromId,
             toAccountId: toId,
             date,
-            memo,
-            createdAt: Date.now()
+            memo
           });
         } else {
+          const category = document.getElementById('tx-category-input').value.trim()
+            || (currentTxType === 'expense' ? '支出' : '収入');
           const accountId = document.getElementById('tx-account').value;
-          const acc = state.accounts.find(a => a.id === accountId);
-          if (!acc) return;
-
-          if (currentTxType === 'expense') {
-            if (acc.type === 'credit') acc.balance += amount;
-            else acc.balance -= amount;
-          } else {
-            acc.balance += amount;
-          }
-
-          state.transactions.push({
-            id: uid('tx'),
+          applyTransactionRecord({
             type: currentTxType,
             amount,
-            category: selectedCategory,
+            category,
             accountId,
             date,
-            memo,
-            createdAt: Date.now()
+            memo
           });
         }
 
         const [y, m] = date.split('-').map(Number);
-        if (y && m) {
-          viewYear = y;
-          viewMonth = m;
-        }
+        if (y && m) { viewYear = y; viewMonth = m; }
 
         saveState();
         renderAll();
         closeModal('modal-tx');
         showToast('記録しました');
+      });
+
+      /* =========================================================
+         Smart Memo Auto-Parser (100% Local, Multi-line Support)
+         ========================================================= */
+      function normalizeText(str) {
+        return str
+          .replace(/[！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+          .replace(/　/g, ' ')
+          .replace(/￥/g, '¥')
+          .trim();
+      }
+
+      function parseMemoLine(rawLine) {
+        const cleaned = normalizeText(rawLine);
+        if (!cleaned) return null;
+
+        let work = cleaned;
+        const today = new Date();
+        let dateStr = formatDateYMD(today);
+
+        // 1. Date extraction
+        if (/一昨日|おととい/.test(work)) {
+          const d = new Date(today); d.setDate(d.getDate() - 2);
+          dateStr = formatDateYMD(d);
+          work = work.replace(/一昨日|おととい/g, ' ');
+        } else if (/昨日|きのう/.test(work)) {
+          const d = new Date(today); d.setDate(d.getDate() - 1);
+          dateStr = formatDateYMD(d);
+          work = work.replace(/昨日|きのう/g, ' ');
+        } else if (/今日|きょう/.test(work)) {
+          work = work.replace(/今日|きょう/g, ' ');
+        } else {
+          const ymd = work.match(/(20\d{2})[\/\-年](\d{1,2})[\/\-月](\d{1,2})日?/);
+          if (ymd) {
+            dateStr = `${ymd[1]}-${String(ymd[2]).padStart(2, '0')}-${String(ymd[3]).padStart(2, '0')}`;
+            work = work.replace(ymd[0], ' ');
+          } else {
+            const md = work.match(/(\d{1,2})[\/月](\d{1,2})日?/);
+            if (md) {
+              const mm = Number(md[1]);
+              const dd = Number(md[2]);
+              if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+                dateStr = `${today.getFullYear()}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+                work = work.replace(md[0], ' ');
+              }
+            }
+          }
+        }
+
+        // 2. Amount extraction (supports 1.5万, 1万5000, 3千500, 3,500円, ¥950, 950)
+        let amount = 0;
+        const manMatch = work.match(/[+\-−]?¥?\s*(\d+(?:\.\d+)?)万(?:(\d+)千)?(?:(\d+))?円?/);
+        if (manMatch) {
+          amount = Math.round(
+            parseFloat(manMatch[1]) * 10000 +
+            (manMatch[2] ? parseInt(manMatch[2], 10) * 1000 : 0) +
+            (manMatch[3] ? parseInt(manMatch[3], 10) : 0)
+          );
+          work = work.replace(manMatch[0], ' ');
+        } else {
+          const senMatch = work.match(/[+\-−]?¥?\s*(\d+(?:\.\d+)?)千(?:(\d+))?円?/);
+          if (senMatch) {
+            amount = Math.round(
+              parseFloat(senMatch[1]) * 1000 +
+              (senMatch[2] ? parseInt(senMatch[2], 10) : 0)
+            );
+            work = work.replace(senMatch[0], ' ');
+          } else {
+            const yenExplicit = work.match(/(?:¥\s*([0-9,]+)|([0-9,]+)\s*円)/);
+            if (yenExplicit) {
+              amount = parseInt((yenExplicit[1] || yenExplicit[2]).replace(/,/g, ''), 10);
+              work = work.replace(yenExplicit[0], ' ');
+            } else {
+              const bareNums = work.match(/\d[\d,]*/g);
+              if (bareNums && bareNums.length) {
+                const picked = bareNums[bareNums.length - 1];
+                amount = parseInt(picked.replace(/,/g, ''), 10);
+                const idx = work.lastIndexOf(picked);
+                work = work.slice(0, idx) + ' ' + work.slice(idx + picked.length);
+              }
+            }
+          }
+        }
+
+        if (!amount || amount <= 0) return null;
+
+        // 3. Income vs Expense detection
+        const incomeKeywords = /(バイト|給料|給与|お小遣い|おこづかい|小遣い|仕送り|売上|メルカリ|ラクマ|ペイペイフリマ|臨時収入|ボーナス|収入|入金|もらった|貰った|返金|当選|お年玉)/;
+        let type = 'expense';
+        if (/^\+/.test(cleaned) || incomeKeywords.test(cleaned)) {
+          type = 'income';
+        }
+        if (/^(−|-)/.test(cleaned)) {
+          type = 'expense';
+        }
+
+        // 4. Account matching
+        let matchedAccount = null;
+        const lowerWork = work.toLowerCase();
+        for (const acc of state.accounts) {
+          const accLower = acc.name.toLowerCase();
+          if (lowerWork.includes(accLower)) {
+            matchedAccount = acc;
+            const re = new RegExp(acc.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig');
+            work = work.replace(re, ' ');
+            break;
+          }
+        }
+        if (!matchedAccount) {
+          if (/銀行|口座|振込/.test(work)) {
+            matchedAccount = state.accounts.find(a => a.type === 'bank');
+            if (matchedAccount) work = work.replace(/銀行|口座/g, ' ');
+          } else if (/クレカ|クレジット|カード/.test(work)) {
+            matchedAccount = state.accounts.find(a => a.type === 'credit');
+            if (matchedAccount) work = work.replace(/クレカ|クレジットカード|カード/g, ' ');
+          }
+        }
+        if (!matchedAccount) {
+          matchedAccount = type === 'income'
+            ? (state.accounts.find(a => a.type !== 'credit') || state.accounts[0])
+            : state.accounts[0];
+        }
+
+        // 5. Category & Memo extraction
+        const leftover = work
+          .replace(/[+\-−¥円,:：・]/g, ' ')
+          .replace(/(で|に|を|から|払った|買った|使った|食べた|飲んだ)$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        let category = '';
+        let memo = '';
+
+        if (type === 'income') {
+          if (/バイト|給料|給与/.test(cleaned)) category = 'バイト代';
+          else if (/小遣い|こづかい|仕送り|お年玉/.test(cleaned)) category = 'おこづかい';
+          else if (/メルカリ|売上|フリマ/.test(cleaned)) category = 'メルカリ・売上';
+          else category = leftover || '臨時収入';
+          if (leftover && leftover !== category) memo = leftover;
+        } else {
+          if (/ランチ|昼飯|夜飯|朝飯|ご飯|飯|ラーメン|カフェ|スタバ|コンビニ|マック|マクド|牛丼|弁当|自販機|パン|お菓子|スーパー|飲み物|食費|飲み会|焼肉|寿司|ファミレス|外食|飲食/.test(cleaned)) {
+            category = '食事';
+            memo = leftover !== '食事' ? leftover : '';
+          } else if (/映画|カラオケ|ゲーセン|ゲーム|ボウリング|旅行|遊び|ライブ|チケット|遊園地|課金|ガチャ/.test(cleaned)) {
+            category = '遊び';
+            memo = leftover !== '遊び' ? leftover : '';
+          } else if (/電車|バス|定期|タクシー|新幹線|交通|切符|駐輪|駐車/.test(cleaned)) {
+            category = '交通';
+            memo = leftover !== '交通' ? leftover : '';
+          } else if (/服|靴|amazon|アマゾン|楽天|本|漫画|マンガ|参考書|雑貨|文房具|日用品|買い物|コスメ|薬局|ドラッグ/.test(cleaned)) {
+            category = '買い物';
+            memo = leftover !== '買い物' ? leftover : '';
+          } else {
+            category = leftover || 'その他';
+            memo = '';
+          }
+        }
+
+        return {
+          checked: true,
+          raw: cleaned,
+          type,
+          amount,
+          category: category.slice(0, 24),
+          accountId: matchedAccount.id,
+          date: dateStr,
+          memo: memo.slice(0, 40)
+        };
+      }
+
+      function renderParsedMemoList() {
+        const wrap = document.getElementById('smart-result-wrap');
+        const list = document.getElementById('smart-parsed-list');
+        if (!parsedMemoItems.length) {
+          wrap.style.display = 'none';
+          return;
+        }
+        wrap.style.display = 'block';
+
+        list.innerHTML = parsedMemoItems.map((item, idx) => {
+          const accOpts = state.accounts
+            .filter(a => item.type === 'expense' || a.type !== 'credit')
+            .map(a => `<option value="${a.id}" ${a.id === item.accountId ? 'selected' : ''}>${escapeHtml(a.name)}</option>`)
+            .join('');
+
+          return `
+            <div class="parsed-card" data-pidx="${idx}">
+              <div class="parsed-card-top">
+                <label class="parsed-check-wrap">
+                  <input type="checkbox" class="p-check" ${item.checked ? 'checked' : ''} />
+                  <span class="parsed-raw">元メモ：${escapeHtml(item.raw)}</span>
+                </label>
+                <span style="font-size:11px; color:var(--ink-faint);" class="num">${escapeHtml(item.date)}</span>
+              </div>
+              <div class="parsed-grid">
+                <select class="mini-select p-type">
+                  <option value="expense" ${item.type === 'expense' ? 'selected' : ''}>支出</option>
+                  <option value="income" ${item.type === 'income' ? 'selected' : ''}>収入</option>
+                </select>
+                <input type="text" class="mini-input p-cat" value="${escapeHtml(item.category)}" placeholder="理由" />
+                <input type="number" class="mini-input p-amt num" value="${item.amount}" min="1" />
+              </div>
+              <div class="parsed-grid-sub">
+                <select class="mini-select p-acc">${accOpts}</select>
+                <input type="text" class="mini-input p-memo" value="${escapeHtml(item.memo)}" placeholder="詳細メモ" />
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.parsed-card').forEach(card => {
+          const i = Number(card.dataset.pidx);
+          card.querySelector('.p-check').addEventListener('change', e => {
+            parsedMemoItems[i].checked = e.target.checked;
+          });
+          card.querySelector('.p-type').addEventListener('change', e => {
+            parsedMemoItems[i].type = e.target.value;
+            renderParsedMemoList();
+          });
+          card.querySelector('.p-cat').addEventListener('input', e => {
+            parsedMemoItems[i].category = e.target.value;
+          });
+          card.querySelector('.p-amt').addEventListener('input', e => {
+            parsedMemoItems[i].amount = Math.round(Number(e.target.value) || 0);
+          });
+          card.querySelector('.p-acc').addEventListener('change', e => {
+            parsedMemoItems[i].accountId = e.target.value;
+          });
+          card.querySelector('.p-memo').addEventListener('input', e => {
+            parsedMemoItems[i].memo = e.target.value;
+          });
+        });
+      }
+
+      document.getElementById('open-smart-btn').addEventListener('click', () => {
+        document.getElementById('smart-memo-input').value = '';
+        parsedMemoItems = [];
+        document.getElementById('smart-result-wrap').style.display = 'none';
+        openModal('modal-smart');
+      });
+
+      document.getElementById('smart-parse-btn').addEventListener('click', () => {
+        const text = document.getElementById('smart-memo-input').value;
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        parsedMemoItems = lines.map(parseMemoLine).filter(Boolean);
+        if (!parsedMemoItems.length) {
+          showToast('金額を読み取れる行がありませんでした');
+          document.getElementById('smart-result-wrap').style.display = 'none';
+          return;
+        }
+        renderParsedMemoList();
+      });
+
+      document.getElementById('smart-commit-btn').addEventListener('click', () => {
+        const targets = parsedMemoItems.filter(x => x.checked && x.amount > 0);
+        if (!targets.length) {
+          showToast('記録する項目をチェックしてください');
+          return;
+        }
+        let count = 0;
+        for (const item of targets) {
+          if (applyTransactionRecord(item)) count++;
+        }
+        if (count > 0) {
+          const lastDate = targets[targets.length - 1].date;
+          const [y, m] = lastDate.split('-').map(Number);
+          if (y && m) { viewYear = y; viewMonth = m; }
+          saveState();
+          renderAll();
+          closeModal('modal-smart');
+          showToast(`${count}件のメモを記録しました`);
+        }
+      });
+
+      /* =========================================================
+         Recurring Modal (Allowance / Monthly Fixed)
+         ========================================================= */
+      function renderRecurringAccountOptions(selectedAccId = null) {
+        const sel = document.getElementById('rec-account');
+        const list = currentRecType === 'income'
+          ? state.accounts.filter(a => a.type !== 'credit')
+          : state.accounts;
+
+        sel.innerHTML = list.map(a =>
+          `<option value="${a.id}" ${a.id === selectedAccId ? 'selected' : ''}>${escapeHtml(a.name)}</option>`
+        ).join('');
+        document.getElementById('rec-acc-label').textContent =
+          currentRecType === 'income' ? '入金先の口座' : '支払い方法';
+
+        document.querySelectorAll('#modal-recurring .seg-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.recType === currentRecType);
+        });
+      }
+
+      document.querySelectorAll('#modal-recurring .seg-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentRecType = tab.dataset.recType;
+          renderRecurringAccountOptions();
+        });
+      });
+
+      function openRecurringModal(rec = null) {
+        document.getElementById('rec-modal-title').textContent = rec ? '毎月の定額設定を編集' : '毎月の定額収支を設定';
+        document.getElementById('rec-id').value = rec ? rec.id : '';
+        currentRecType = rec ? rec.type : 'income';
+        document.getElementById('rec-title').value = rec ? rec.title : '';
+        document.getElementById('rec-amount').value = rec ? rec.amount : '';
+        document.getElementById('rec-day').value = rec ? String(rec.day) : '1';
+        renderRecurringAccountOptions(rec ? rec.accountId : null);
+
+        document.getElementById('rec-apply-now-wrap').style.display = rec ? 'none' : 'block';
+        document.getElementById('rec-apply-now').checked = true;
+        document.getElementById('rec-enabled-wrap').style.display = rec ? 'block' : 'none';
+        document.getElementById('rec-enabled').checked = rec ? !!rec.enabled : true;
+        document.getElementById('delete-rec-btn').style.display = rec ? 'block' : 'none';
+
+        openModal('modal-recurring');
+      }
+
+      document.getElementById('add-rec-btn').addEventListener('click', () => openRecurringModal());
+
+      document.getElementById('rec-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('rec-id').value;
+        const title = document.getElementById('rec-title').value.trim();
+        const amount = Math.round(Number(document.getElementById('rec-amount').value));
+        const day = Number(document.getElementById('rec-day').value) || 1;
+        const accountId = document.getElementById('rec-account').value;
+        if (!title || !amount || amount <= 0) return;
+
+        const nowD = new Date();
+        const currentYM = `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, '0')}`;
+
+        if (id) {
+          const r = state.recurring.find(x => x.id === id);
+          if (r) {
+            r.type = currentRecType;
+            r.title = title;
+            r.amount = amount;
+            r.day = day;
+            r.accountId = accountId;
+            r.enabled = document.getElementById('rec-enabled').checked;
+          }
+          saveState();
+          renderAll();
+          closeModal('modal-recurring');
+          showToast('定期設定を更新しました');
+        } else {
+          const applyNow = document.getElementById('rec-apply-now').checked;
+          const newRec = {
+            id: uid('rec'),
+            type: currentRecType,
+            title,
+            amount,
+            day,
+            accountId,
+            enabled: true,
+            appliedMonths: applyNow ? [] : [currentYM]
+          };
+          state.recurring.push(newRec);
+          saveState();
+          const applied = processRecurringTransactions(true);
+          renderAll();
+          closeModal('modal-recurring');
+          showToast(applied > 0 ? '登録し、今月分も反映しました' : '定期設定を登録しました');
+        }
+      });
+
+      document.getElementById('delete-rec-btn').addEventListener('click', () => {
+        const id = document.getElementById('rec-id').value;
+        if (!id) return;
+        if (!confirm('この定期設定を削除しますか？（すでに反映済みの履歴は残ります）')) return;
+        state.recurring = state.recurring.filter(r => r.id !== id);
+        saveState();
+        renderAll();
+        closeModal('modal-recurring');
+        showToast('定期設定を削除しました');
       });
 
       /* Add Account Modal */
@@ -2180,13 +3178,7 @@
         if (!name) return;
         if (type === 'credit' && balance < 0) balance = 0;
 
-        state.accounts.push({
-          id: uid('acc'),
-          name,
-          type,
-          balance
-        });
-
+        state.accounts.push({ id: uid('acc'), name, type, balance });
         saveState();
         renderAll();
         closeModal('modal-add-account');
@@ -2207,9 +3199,7 @@
             ? '請求明細に合わせて未払い額を直接修正できます。'
             : '実際の残高に合わせて直接修正できます（履歴には残りません）。';
 
-        const delBtn = document.getElementById('delete-account-btn');
-        delBtn.style.display = state.accounts.length > 1 ? 'block' : 'none';
-
+        document.getElementById('delete-account-btn').style.display = state.accounts.length > 1 ? 'block' : 'none';
         openModal('modal-edit-account');
       }
 
@@ -2328,6 +3318,7 @@
       /* Settings Modal */
       function openSettingsModal() {
         document.getElementById('setting-wage').value = state.hourlyWage || '';
+        document.getElementById('setting-budget').value = state.monthlyBudget || '';
         openModal('modal-settings');
       }
 
@@ -2336,6 +3327,7 @@
       document.getElementById('settings-form').addEventListener('submit', (e) => {
         e.preventDefault();
         state.hourlyWage = Math.max(0, Math.round(Number(document.getElementById('setting-wage').value) || 0));
+        state.monthlyBudget = Math.max(0, Math.round(Number(document.getElementById('setting-budget').value) || 0));
         saveState();
         renderGoals();
         closeModal('modal-settings');
@@ -2372,7 +3364,9 @@
               goals: Array.isArray(parsed.goals) ? parsed.goals : [],
               activeGoalId: parsed.activeGoalId || null,
               transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-              hourlyWage: Number(parsed.hourlyWage) || 0
+              recurring: Array.isArray(parsed.recurring) ? parsed.recurring : [],
+              hourlyWage: Number(parsed.hourlyWage) || 0,
+              monthlyBudget: Number(parsed.monthlyBudget) || 0
             };
             saveState();
             renderAll();
@@ -2387,7 +3381,7 @@
       });
 
       document.getElementById('reset-all-btn').addEventListener('click', () => {
-        if (!confirm('口座・目標・履歴をすべて削除して初期状態に戻しますか？')) return;
+        if (!confirm('口座・目標・定期設定・履歴をすべて削除して初期状態に戻しますか？')) return;
         state = getDefaultState();
         saveState();
         renderAll();
@@ -2411,6 +3405,8 @@
       });
 
       initAppIcons();
+      initRecurringDayOptions();
+      processRecurringTransactions(false);
       renderAll();
     })();
   </script>
