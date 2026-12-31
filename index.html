@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="マネカン" />
+  <meta name="theme-color" content="#17171A" />
+  <title>マネカン | シンプルお金管理</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --bg-paper: #EFECE6;
+      --surface: #FAF9F5;
+      --surface-pure: #FFFFFF;
+      --charcoal: #17171A;
+      --charcoal-soft: #242429;
+      --charcoal-border: #323239;
+      --ink: #17171A;
+      --ink-muted: #66625B;
+      --ink-faint: #9A958C;
+      --border: #DCD7CE;
+      --border-strong: #C9C3B8;
+      --amber: #E86F1E;
+      --amber-hover: #D45F12;
+      --amber-soft: rgba(232, 111, 30, 0.12);
+      --brass: #E0A332;
+      --income: #257A52;
+      --income-soft: rgba(37, 122, 82, 0.11);
+      --expense: #C9462B;
+      --expense-soft: rgba(201, 70, 43, 0.11);
+      --transfer: #3E608C;
+      --transfer-soft: rgba(62, 96, 140, 0.12);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(239, 236, 230, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-pure);
+      border-color: var(--ink);
+    }
+
+    /* Sections */
+    main {
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--amber);
+      border-radius: 1px;
+      display: inline-block;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .text-btn:hover {
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .text-btn.accent {
+      color: var(--amber);
+    }
+
+    /* Hero Asset Card */
+    .hero-card {
+      position: relative;
+      background-color: var(--charcoal);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #F7F5F0;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid #2A2A30;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--amber), var(--brass));
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-caption {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #A6A29A;
+      text-transform: uppercase;
+    }
+
+    .hero-credit-pill {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      background: rgba(232, 111, 30, 0.18);
+      color: #F4A36C;
+      border: 1px solid rgba(232, 111, 30, 0.35);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .hero-balance {
+      margin: 6px 0 18px;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .hero-yen {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brass);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--charcoal-border);
+    }
+
+    .metric-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #9A968F;
+    }
+
+    .metric-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #F2EFE9;
+    }
+
+    .metric-val.inc { color: #67C596; }
+    .metric-val.exp { color: #F08065; }
+
+    /* Panel Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    /* Goal Section */
+    .goal-empty {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px;
+    }
+
+    .goal-empty-text {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .goal-empty-text strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .btn-outline {
+      background: var(--surface-pure);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: #FFF;
+    }
+
+    .goal-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .goal-tabs::-webkit-scrollbar { display: none; }
+
+    .goal-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-pure);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .goal-tab.active {
+      background: var(--charcoal);
+      color: #FFF;
+      border-color: var(--charcoal);
+    }
+
+    .goal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .goal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .goal-scope {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .goal-percent {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1;
+    }
+
+    /* Precision Gauge */
+    .gauge-wrap {
+      position: relative;
+      height: 14px;
+      background: #E5E0D6;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .gauge-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--brass));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-ticks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent calc(10% - 1px),
+        rgba(23, 23, 26, 0.22) calc(10% - 1px),
+        rgba(23, 23, 26, 0.22) 10%
+      );
+    }
+
+    .goal-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .goal-stats strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .goal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      flex-wrap: wrap;
+    }
+
+    .wage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--charcoal);
+      color: #F6F3EC;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .wage-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .wage-badge.done {
+      background: var(--income);
+      color: #FFF;
+    }
+
+    .wage-badge.done .dot {
+      background: #FFF;
+    }
+
+    /* Wallets Grid */
+    .wallets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .wallet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 90px;
+      transition: border-color 0.15s, transform 0.1s;
+      position: relative;
+      text-align: left;
+    }
+
+    .wallet-card:hover {
+      border-color: var(--ink);
+    }
+
+    .wallet-card:active {
+      transform: scale(0.985);
+    }
+
+    .wallet-card.credit {
+      border-left: 3px solid var(--amber);
+    }
+
+    .wallet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .wallet-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wallet-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #E8E4DC;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .wallet-tag.credit {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .wallet-amount {
+      margin-top: 12px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .wallet-amount.credit-amt {
+      color: var(--expense);
+    }
+
+    .wallet-sub {
+      font-size: 10px;
+      color: var(--ink-faint);
+      margin-top: 1px;
+    }
+
+    .wallet-add {
+      background: transparent;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .wallet-add:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .wallet-add-plus {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .wallet-add-label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Breakdown Bars */
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cat-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .cat-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cat-val {
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .cat-bar-bg {
+      height: 6px;
+      background: #E7E2D8;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--charcoal);
+      border-radius: 2px;
+    }
+
+    .cat-row:first-child .cat-bar-fill {
+      background: var(--amber);
+    }
+
+    /* Month Switcher & History */
+    .month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 2px 4px;
+    }
+
+    .month-btn {
+      background: none;
+      border: none;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    .month-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    .month-label {
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .tx-item:first-child {
+      padding-top: 2px;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tx-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tx-badge.expense { background: var(--expense-soft); color: var(--expense); }
+    .tx-badge.income { background: var(--income-soft); color: var(--income); }
+    .tx-badge.transfer { background: var(--transfer-soft); color: var(--transfer); }
+
+    .tx-info {
+      min-width: 0;
+    }
+
+    .tx-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tx-amount.expense { color: var(--ink); }
+    .tx-amount.income { color: var(--income); }
+    .tx-amount.transfer { color: var(--transfer); }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--ink-faint);
+      font-size: 13px;
+    }
+
+    /* Bottom Dock CTA */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      pointer-events: none;
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(239, 236, 230, 0.96) 65%, rgba(239, 236, 230, 0));
+    }
+
+    .bottom-dock-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .fab-btn {
+      pointer-events: auto;
+      width: 100%;
+      background: var(--charcoal);
+      color: #FFF;
+      border: 1px solid #2F2F36;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(23, 23, 26, 0.22);
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .fab-btn:hover {
+      background: #232328;
+    }
+
+    .fab-btn:active {
+      transform: scale(0.985);
+    }
+
+    .fab-plus {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--amber);
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(23, 23, 26, 0.56);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 16px 16px 0 0;
+      border: 1px solid var(--border-strong);
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @media (min-width: 560px) {
+      .modal-sheet {
+        border-radius: var(--radius-lg);
+        padding: 22px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #E6E1D7;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .seg-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .seg-tab.active {
+      background: var(--surface-pure);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: var(--surface-pure);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 15px;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--amber);
+    }
+
+    .input-amount {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 10px 12px;
+    }
+
+    .quick-adds {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: #EAE5DC;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: #DFD9CD;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .select-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-pure);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .select-chip.active {
+      background: var(--charcoal);
+      color: #FFF;
+      border-color: var(--charcoal);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-pure);
+      border-radius: var(--radius-sm);
+      padding: 10px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--amber);
+    }
+
+    .preset-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .preset-type {
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--amber);
+      color: #FFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-danger {
+      width: 100%;
+      background: transparent;
+      color: var(--expense);
+      border: 1px solid rgba(201, 70, 43, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-danger:hover {
+      background: var(--expense-soft);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--surface-pure);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--charcoal);
+      color: #FFF;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+      white-space: nowrap;
+      border: 1px solid var(--amber);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Geometric Sharp Wallet + Card + Yen Coin + Rise Line SVG -->
+        <svg id="brand-svg" class="brand-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="マネカン">
+          <rect width="64" height="64" rx="14" fill="#17171A"/>
+          <!-- Back Card -->
+          <path d="M12 24L35 16L38 25H12V24Z" fill="#303038"/>
+          <rect x="16" y="21" width="14" height="2" rx="1" transform="rotate(-19 16 21)" fill="#6C6A64"/>
+          <!-- Yen Coin -->
+          <circle cx="43" cy="21" r="10.5" fill="#E5A93B"/>
+          <circle cx="43" cy="21" r="8.2" fill="none" stroke="#17171A" stroke-width="1.2" stroke-opacity="0.25"/>
+          <path d="M39.5 16.5L43 21.2L46.5 16.5M43 21.2V26.2M39.8 22.3H46.2M39.8 24.4H46.2" stroke="#17171A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Accent Spark -->
+          <line x1="55.5" y1="12.5" x2="58.5" y2="9.5" stroke="#E86F1E" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="56.5" y1="18.5" x2="60" y2="17.5" stroke="#E86F1E" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Wallet Body -->
+          <rect x="9" y="24" width="44" height="29" rx="5" fill="#FAF9F5"/>
+          <!-- Wallet Clasp -->
+          <path d="M41 34H55V43H41C38.5 43 36.5 41 36.5 38.5C36.5 36 38.5 34 41 34Z" fill="#17171A"/>
+          <circle cx="41.5" cy="38.5" r="2.2" fill="#E86F1E"/>
+          <!-- Sharp Rising Graph -->
+          <rect x="15" y="43" width="4.5" height="5" rx="1" fill="#17171A"/>
+          <rect x="21.5" y="39" width="4.5" height="9" rx="1" fill="#17171A"/>
+          <rect x="28" y="35" width="4.5" height="13" rx="1" fill="#E86F1E"/>
+          <path d="M15 39L23 34L32.5 28.5M32.5 28.5H27.8M32.5 28.5V33" stroke="#E86F1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-title">
+          <span class="brand-name">マネカン</span>
+          <span class="brand-sub">MONEY LEDGER</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="open-settings-btn" title="設定" aria-label="設定">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Asset Card -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="hero-caption">今使える実質残高</span>
+        <span class="hero-credit-pill num" id="hero-credit-pill" style="display:none;">クレカ未払 ¥0</span>
+      </div>
+      <div class="hero-balance num">
+        <span class="hero-yen">¥</span>
+        <span id="hero-net-total">0</span>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <span class="metric-label">今月の収入</span>
+          <span class="metric-val inc num" id="hero-month-inc">+¥0</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">今月の支出</span>
+          <span class="metric-val exp num" id="hero-month-exp">-¥0</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">今月の収支</span>
+          <span class="metric-val num" id="hero-month-diff">¥0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Goal Section -->
+    <section>
+      <div class="section-head">
+        <span class="section-label">TARGET GOAL</span>
+        <button class="text-btn accent" id="add-goal-btn">＋ 目標を追加</button>
+      </div>
+      <div class="panel" id="goal-panel"></div>
+    </section>
+
+    <!-- Wallets Section -->
+    <section>
+      <div class="section-head">
+        <span class="section-label">WALLETS &amp; ACCOUNTS</span>
+        <span style="font-size:11px; color:var(--ink-faint);">タップで残高修正</span>
+      </div>
+      <div class="wallets-grid" id="wallets-grid"></div>
+    </section>
+
+    <!-- Monthly Category Breakdown -->
+    <section id="breakdown-section" style="display:none;">
+      <div class="section-head">
+        <span class="section-label">EXPENSE BREAKDOWN</span>
+        <span class="num" style="font-size:11px; color:var(--ink-muted);" id="breakdown-month-label"></span>
+      </div>
+      <div class="panel">
+        <div class="cat-list" id="cat-list"></div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section>
+      <div class="section-head">
+        <span class="section-label">HISTORY</span>
+        <div class="month-nav">
+          <button class="month-btn" id="prev-month-btn" aria-label="前月">‹</button>
+          <span class="month-label num" id="current-month-label"></span>
+          <button class="month-btn" id="next-month-btn" aria-label="翌月">›</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="tx-list" id="tx-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom CTA -->
+  <div class="bottom-dock">
+    <div class="bottom-dock-inner">
+      <button class="fab-btn" id="open-tx-btn">
+        <span class="fab-plus">＋</span>
+        <span>収支・チャージを記録</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal: Record Transaction -->
+  <div class="modal-backdrop" id="modal-tx">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title">記録する</h2>
+        <button class="close-btn" data-close="modal-tx">&times;</button>
+      </div>
+      <div class="seg-tabs">
+        <button class="seg-tab active" data-tx-type="expense">支出</button>
+        <button class="seg-tab" data-tx-type="income">収入</button>
+        <button class="seg-tab" data-tx-type="transfer">移動・引落</button>
+      </div>
+      <form id="tx-form">
+        <div class="field">
+          <label>金額（円）</label>
+          <input type="number" inputmode="numeric" id="tx-amount" class="input input-amount" placeholder="0" min="1" required />
+          <div class="quick-adds">
+            <button type="button" class="chip-btn" data-add="100">+100</button>
+            <button type="button" class="chip-btn" data-add="500">+500</button>
+            <button type="button" class="chip-btn" data-add="1000">+1,000</button>
+            <button type="button" class="chip-btn" data-add="5000">+5,000</button>
+            <button type="button" class="chip-btn" data-add="10000">+10,000</button>
+          </div>
+        </div>
+
+        <div class="field" id="tx-cat-wrap">
+          <label>カテゴリー</label>
+          <div class="chip-grid" id="tx-cat-chips"></div>
+        </div>
+
+        <div class="field" id="tx-account-wrap">
+          <label id="tx-account-label">支払い方法</label>
+          <select id="tx-account" class="select"></select>
+        </div>
+
+        <div id="tx-transfer-wrap" style="display:none;">
+          <div class="row-2">
+            <div class="field">
+              <label>移動元（出金）</label>
+              <select id="tx-from" class="select"></select>
+            </div>
+            <div class="field">
+              <label>移動先（チャージ/引落）</label>
+              <select id="tx-to" class="select"></select>
+            </div>
+          </div>
+          <p class="hint" id="tx-transfer-hint">※月間の収支には含めず、口座間の残高移動のみを行います。</p>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>日付</label>
+            <input type="date" id="tx-date" class="input" required />
+          </div>
+          <div class="field">
+            <label>メモ（任意）</label>
+            <input type="text" id="tx-memo" class="input" placeholder="ランチ、映画など" maxlength="40" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">この内容で記録する</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Account -->
+  <div class="modal-backdrop" id="modal-add-account">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title">支払い方法を追加</h2>
+        <button class="close-btn" data-close="modal-add-account">&times;</button>
+      </div>
+      <div class="field">
+        <label>よく使うプリセットから選ぶ</label>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-preset="銀行口座" data-type="bank">
+            <span class="preset-name">銀行口座</span>
+            <span class="preset-type">残高管理</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="PayPay" data-type="emoney">
+            <span class="preset-name">PayPay</span>
+            <span class="preset-type">QR・電子マネー</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="Suica" data-type="ic">
+            <span class="preset-name">Suica</span>
+            <span class="preset-type">交通系IC</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="TOICA" data-type="ic">
+            <span class="preset-name">TOICA</span>
+            <span class="preset-type">交通系IC</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="PASMO" data-type="ic">
+            <span class="preset-name">PASMO</span>
+            <span class="preset-type">交通系IC</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="ICOCA" data-type="ic">
+            <span class="preset-name">ICOCA</span>
+            <span class="preset-type">交通系IC</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="楽天ペイ" data-type="emoney">
+            <span class="preset-name">楽天ペイ</span>
+            <span class="preset-type">QR・電子マネー</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="クレジットカード" data-type="credit">
+            <span class="preset-name">クレジットカード</span>
+            <span class="preset-type">後払い（未払額管理）</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <form id="add-account-form">
+        <div class="field">
+          <label>名称</label>
+          <input type="text" id="acc-name" class="input" placeholder="例：ゆうちょ銀行、楽天カード" required maxlength="20" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>タイプ</label>
+            <select id="acc-type" class="select">
+              <option value="bank">銀行口座</option>
+              <option value="emoney">QR・電子マネー</option>
+              <option value="ic">交通系IC</option>
+              <option value="cash">現金・貯金箱</option>
+              <option value="credit">クレジットカード（後払）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="acc-init-label">現在の残高（円）</label>
+            <input type="number" inputmode="numeric" id="acc-balance" class="input" value="0" />
+          </div>
+        </div>
+        <p class="hint" id="acc-type-hint">現在の残高を入力してください（0円のままでもOK）。</p>
+        <button type="submit" class="btn-primary" style="margin-top:8px;">追加する</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Account -->
+  <div class="modal-backdrop" id="modal-edit-account">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title">口座の残高修正・編集</h2>
+        <button class="close-btn" data-close="modal-edit-account">&times;</button>
+      </div>
+      <form id="edit-account-form">
+        <input type="hidden" id="edit-acc-id" />
+        <div class="field">
+          <label>名称</label>
+          <input type="text" id="edit-acc-name" class="input" required maxlength="20" />
+        </div>
+        <div class="field">
+          <label id="edit-acc-bal-label">現在の残高（円）</label>
+          <input type="number" inputmode="numeric" id="edit-acc-balance" class="input input-amount" required />
+          <p class="hint" id="edit-acc-hint">実際の残高に合わせて直接修正できます（履歴には残りません）。</p>
+        </div>
+        <button type="submit" class="btn-primary">保存する</button>
+        <button type="button" class="btn-danger" id="delete-account-btn">この支払い方法を削除</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Goal -->
+  <div class="modal-backdrop" id="modal-goal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="goal-modal-title">欲しいもの目標を設定</h2>
+        <button class="close-btn" data-close="modal-goal">&times;</button>
+      </div>
+      <form id="goal-form">
+        <input type="hidden" id="goal-id" />
+        <div class="field">
+          <label>欲しいもの・目標名</label>
+          <input type="text" id="goal-name" class="input" placeholder="例：新しいスマホ、旅行資金" required maxlength="30" />
+        </div>
+        <div class="field">
+          <label>目標金額（円）</label>
+          <input type="number" inputmode="numeric" id="goal-target" class="input input-amount" placeholder="50000" min="1" required />
+        </div>
+        <div class="field">
+          <label>カウントするお金の範囲</label>
+          <select id="goal-scope-mode" class="select">
+            <option value="all">今使える実質総残高（すべて合算）</option>
+            <option value="selected">選んだ口座の残高だけでカウント</option>
+          </select>
+        </div>
+        <div class="field" id="goal-accounts-wrap" style="display:none;">
+          <label>対象にする口座</label>
+          <div class="checkbox-list" id="goal-accounts-list"></div>
+        </div>
+        <button type="submit" class="btn-primary">目標を保存する</button>
+        <button type="button" class="btn-danger" id="delete-goal-btn" style="display:none;">この目標を削除</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Settings -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title">設定・データ管理</h2>
+        <button class="close-btn" data-close="modal-settings">&times;</button>
+      </div>
+      <form id="settings-form">
+        <div class="field">
+          <label>バイトの時給（円）</label>
+          <input type="number" inputmode="numeric" id="setting-wage" class="input" placeholder="例：1100" min="0" />
+          <p class="hint">設定すると、目標カードに「バイトあと約◯時間で達成」が表示されます。</p>
+        </div>
+        <button type="submit" class="btn-primary">設定を保存</button>
+      </form>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label>バックアップと復元</label>
+        <div class="row-2">
+          <button type="button" class="btn-outline" id="export-btn">データを保存</button>
+          <button type="button" class="btn-outline" id="import-btn">データを復元</button>
+        </div>
+        <input type="file" id="import-file" accept=".json" style="display:none;" />
+        <p class="hint">機種変更時などにJSONファイルで記録を引き継げます。</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <button type="button" class="btn-danger" id="reset-all-btn">すべてのデータを初期化</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'manekan_gh_v1';
+
+      const EXPENSE_CATS = ['食事', '遊び', '買い物', '交通', 'その他'];
+      const INCOME_CATS = ['バイト代', 'おこづかい', '臨時収入', 'その他'];
+
+      const TYPE_LABELS = {
+        cash: '現金',
+        bank: '銀行',
+        emoney: '電子マネー',
+        ic: '交通系IC',
+        credit: '後払い'
+      };
+
+      function getDefaultState() {
+        return {
+          accounts: [
+            { id: 'acc_cash_base', name: '現金', type: 'cash', balance: 0 }
+          ],
+          goals: [],
+          activeGoalId: null,
+          transactions: [],
+          hourlyWage: 0
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.accounts) || parsed.accounts.length === 0) {
+            return getDefaultState();
+          }
+          return {
+            accounts: parsed.accounts,
+            goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+            activeGoalId: parsed.activeGoalId || null,
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            hourlyWage: Number(parsed.hourlyWage) || 0
+          };
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      let state = loadState();
+      const now = new Date();
+      let viewYear = now.getFullYear();
+      let viewMonth = now.getMonth() + 1;
+      let currentTxType = 'expense';
+      let selectedCategory = EXPENSE_CATS[0];
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function formatYen(n) {
+        return Math.round(Number(n) || 0).toLocaleString('ja-JP');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function todayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      /* Generate Favicon & iOS Home Screen Icon from inline SVG */
+      function initAppIcons() {
+        const svgEl = document.getElementById('brand-svg');
+        if (!svgEl) return;
+        const svgMarkup = new XMLSerializer().serializeToString(svgEl);
+        const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+        document.getElementById('dynamic-favicon').href = svgDataUrl;
+
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, 512, 512);
+            const pngUrl = canvas.toDataURL('image/png');
+            document.getElementById('dynamic-apple-icon').href = pngUrl;
+          } catch (e) {}
+        };
+        img.src = svgDataUrl;
+      }
+
+      /* Calculations */
+      function getTotals() {
+        let assetTotal = 0;
+        let creditDebt = 0;
+        for (const acc of state.accounts) {
+          if (acc.type === 'credit') {
+            creditDebt += Number(acc.balance) || 0;
+          } else {
+            assetTotal += Number(acc.balance) || 0;
+          }
+        }
+        return {
+          assetTotal,
+          creditDebt,
+          netTotal: assetTotal - creditDebt
+        };
+      }
+
+      function getMonthTransactions(y, m) {
+        const prefix = `${y}-${String(m).padStart(2, '0')}`;
+        return state.transactions.filter(t => (t.date || '').startsWith(prefix));
+      }
+
+      function getGoalCurrentAmount(goal) {
+        if (!goal) return 0;
+        if (goal.scopeMode === 'selected' && Array.isArray(goal.accountIds)) {
+          return state.accounts
+            .filter(a => goal.accountIds.includes(a.id))
+            .reduce((sum, a) => sum + (a.type === 'credit' ? -(Number(a.balance) || 0) : (Number(a.balance) || 0)), 0);
+        }
+        return getTotals().netTotal;
+      }
+
+      /* Render Functions */
+      function renderAll() {
+        renderHero();
+        renderGoals();
+        renderWallets();
+        renderBreakdown();
+        renderHistory();
+      }
+
+      function renderHero() {
+        const { creditDebt, netTotal } = getTotals();
+        document.getElementById('hero-net-total').textContent = formatYen(netTotal);
+
+        const creditPill = document.getElementById('hero-credit-pill');
+        if (creditDebt > 0) {
+          creditPill.style.display = 'inline-block';
+          creditPill.textContent = `クレカ未払 ¥${formatYen(creditDebt)}`;
+        } else {
+          creditPill.style.display = 'none';
+        }
+
+        const nowD = new Date();
+        const thisMonthTx = getMonthTransactions(nowD.getFullYear(), nowD.getMonth() + 1);
+        let inc = 0;
+        let exp = 0;
+        for (const t of thisMonthTx) {
+          if (t.type === 'income') inc += Number(t.amount) || 0;
+          if (t.type === 'expense') exp += Number(t.amount) || 0;
+        }
+        const diff = inc - exp;
+        document.getElementById('hero-month-inc').textContent = `+¥${formatYen(inc)}`;
+        document.getElementById('hero-month-exp').textContent = `-¥${formatYen(exp)}`;
+        document.getElementById('hero-month-diff').textContent = `${diff >= 0 ? '+' : '-'}¥${formatYen(Math.abs(diff))}`;
+      }
+
+      function renderGoals() {
+        const panel = document.getElementById('goal-panel');
+        if (!state.goals.length) {
+          panel.innerHTML = `
+            <div class="goal-empty">
+              <div class="goal-empty-text">
+                <strong>欲しいものを目標に設定しよう</strong>
+                あと何円・バイト何時間で届くか一目で分かります。
+              </div>
+              <button class="btn-outline" id="empty-goal-add-btn">目標を作る</button>
+            </div>
+          `;
+          document.getElementById('empty-goal-add-btn').addEventListener('click', () => openGoalModal());
+          return;
+        }
+
+        if (!state.activeGoalId || !state.goals.some(g => g.id === state.activeGoalId)) {
+          state.activeGoalId = state.goals[0].id;
+        }
+
+        const activeGoal = state.goals.find(g => g.id === state.activeGoalId);
+        const currentAmt = getGoalCurrentAmount(activeGoal);
+        const target = Math.max(1, Number(activeGoal.target) || 1);
+        const pct = Math.max(0, Math.min(100, Math.floor((currentAmt / target) * 100)));
+        const remaining = Math.max(0, target - currentAmt);
+
+        let tabsHtml = '';
+        if (state.goals.length > 1) {
+          tabsHtml = `<div class="goal-tabs">` +
+            state.goals.map(g =>
+              `<button class="goal-tab ${g.id === activeGoal.id ? 'active' : ''}" data-goal-select="${g.id}">${escapeHtml(g.name)}</button>`
+            ).join('') +
+            `</div>`;
+        }
+
+        let scopeText = '対象：今使える実質総残高';
+        if (activeGoal.scopeMode === 'selected' && Array.isArray(activeGoal.accountIds)) {
+          const names = state.accounts.filter(a => activeGoal.accountIds.includes(a.id)).map(a => a.name);
+          scopeText = names.length ? `対象：${names.join('・')}` : '対象：口座未選択';
+        }
+
+        let badgeHtml = '';
+        if (remaining === 0) {
+          badgeHtml = `<span class="wage-badge done"><span class="dot"></span>目標達成！おめでとう</span>`;
+        } else if (state.hourlyWage > 0) {
+          const totalMin = Math.ceil((remaining / state.hourlyWage) * 60);
+          const hrs = Math.floor(totalMin / 60);
+          const mins = totalMin % 60;
+          const timeText = hrs > 0 ? (mins > 0 ? `約${hrs}時間${mins}分` : `約${hrs}時間`) : `約${mins}分`;
+          badgeHtml = `<span class="wage-badge num"><span class="dot"></span>バイトあと ${timeText} で達成</span>`;
+        } else {
+          badgeHtml = `<button type="button" class="text-btn" id="set-wage-shortcut">時給を設定すると残り時間を表示 →</button>`;
+        }
+
+        panel.innerHTML = `
+          ${tabsHtml}
+          <div class="goal-header">
+            <div>
+              <h3 class="goal-title">${escapeHtml(activeGoal.name)}</h3>
+              <div class="goal-scope">${escapeHtml(scopeText)}</div>
+            </div>
+            <div class="goal-percent num">${pct}%</div>
+          </div>
+          <div class="gauge-wrap">
+            <div class="gauge-fill" style="width:${pct}%;"></div>
+            <div class="gauge-ticks"></div>
+          </div>
+          <div class="goal-stats num">
+            <span>現在 <strong>¥${formatYen(currentAmt)}</strong> / ¥${formatYen(target)}</span>
+            <span>あと <strong>¥${formatYen(remaining)}</strong></span>
+          </div>
+          <div class="goal-footer">
+            ${badgeHtml}
+            <button type="button" class="text-btn" id="edit-active-goal-btn">目標を編集</button>
+          </div>
+        `;
+
+        panel.querySelectorAll('[data-goal-select]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeGoalId = btn.dataset.goalSelect;
+            saveState();
+            renderGoals();
+          });
+        });
+
+        const editBtn = document.getElementById('edit-active-goal-btn');
+        if (editBtn) editBtn.addEventListener('click', () => openGoalModal(activeGoal));
+
+        const wageShortcut = document.getElementById('set-wage-shortcut');
+        if (wageShortcut) wageShortcut.addEventListener('click', openSettingsModal);
+      }
+
+      function renderWallets() {
+        const grid = document.getElementById('wallets-grid');
+        const cardsHtml = state.accounts.map(acc => {
+          const isCredit = acc.type === 'credit';
+          const tagLabel = TYPE_LABELS[acc.type] || '口座';
+          return `
+            <button type="button" class="wallet-card ${isCredit ? 'credit' : ''}" data-acc-id="${acc.id}">
+              <div class="wallet-top">
+                <span class="wallet-name">${escapeHtml(acc.name)}</span>
+                <span class="wallet-tag ${isCredit ? 'credit' : ''}">${tagLabel}</span>
+              </div>
+              <div>
+                <div class="wallet-amount num ${isCredit && acc.balance > 0 ? 'credit-amt' : ''}">
+                  ${isCredit && acc.balance > 0 ? '-' : ''}¥${formatYen(acc.balance)}
+                </div>
+                <div class="wallet-sub">${isCredit ? '未払い利用額' : '残高'}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.innerHTML = cardsHtml + `
+          <button type="button" class="wallet-add" id="open-add-wallet-btn">
+            <span class="wallet-add-plus">＋</span>
+            <span class="wallet-add-label">支払い方法を追加</span>
+          </button>
+        `;
+
+        grid.querySelectorAll('[data-acc-id]').forEach(card => {
+          card.addEventListener('click', () => {
+            const acc = state.accounts.find(a => a.id === card.dataset.accId);
+            if (acc) openEditAccountModal(acc);
+          });
+        });
+
+        document.getElementById('open-add-wallet-btn').addEventListener('click', openAddAccountModal);
+      }
+
+      function renderBreakdown() {
+        const sec = document.getElementById('breakdown-section');
+        const list = document.getElementById('cat-list');
+        const txs = getMonthTransactions(viewYear, viewMonth).filter(t => t.type === 'expense');
+
+        if (!txs.length) {
+          sec.style.display = 'none';
+          return;
+        }
+
+        sec.style.display = 'block';
+        document.getElementById('breakdown-month-label').textContent = `${viewYear}年${viewMonth}月`;
+
+        const map = {};
+        let total = 0;
+        for (const t of txs) {
+          const cat = t.category || 'その他';
+          map[cat] = (map[cat] || 0) + (Number(t.amount) || 0);
+          total += Number(t.amount) || 0;
+        }
+
+        const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+        list.innerHTML = sorted.map(([cat, amt]) => {
+          const pct = total > 0 ? Math.round((amt / total) * 100) : 0;
+          return `
+            <div class="cat-row">
+              <div class="cat-row-head">
+                <span class="cat-name">${escapeHtml(cat)}</span>
+                <span class="cat-val num">¥${formatYen(amt)} (${pct}%)</span>
+              </div>
+              <div class="cat-bar-bg">
+                <div class="cat-bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderHistory() {
+        document.getElementById('current-month-label').textContent = `${viewYear}年${viewMonth}月`;
+        const list = document.getElementById('tx-list');
+        const txs = getMonthTransactions(viewYear, viewMonth)
+          .slice()
+          .sort((a, b) => (b.date.localeCompare(a.date)) || (b.createdAt - a.createdAt));
+
+        if (!txs.length) {
+          list.innerHTML = `<div class="empty-state">この月の記録はまだありません</div>`;
+          return;
+        }
+
+        const accName = id => {
+          const found = state.accounts.find(a => a.id === id);
+          return found ? found.name : '削除済口座';
+        };
+
+        list.innerHTML = txs.map(t => {
+          const dateShort = t.date ? t.date.slice(5).replace('-', '/') : '';
+          let badge = '出';
+          let title = t.category || '支出';
+          let meta = `${dateShort} · ${accName(t.accountId)}`;
+          let sign = '-';
+
+          if (t.type === 'income') {
+            badge = '入';
+            title = t.category || '収入';
+            sign = '+';
+          } else if (t.type === 'transfer') {
+            badge = '移';
+            title = `${accName(t.fromAccountId)} → ${accName(t.toAccountId)}`;
+            meta = `${dateShort} · チャージ・移動`;
+            sign = '';
+          }
+
+          if (t.memo) {
+            meta += ` · ${t.memo}`;
+          }
+
+          return `
+            <div class="tx-item" data-tx-id="${t.id}" title="タップして削除">
+              <div class="tx-left">
+                <div class="tx-badge ${t.type}">${badge}</div>
+                <div class="tx-info">
+                  <div class="tx-title">${escapeHtml(title)}</div>
+                  <div class="tx-meta">${escapeHtml(meta)}</div>
+                </div>
+              </div>
+              <div class="tx-amount ${t.type} num">${sign}¥${formatYen(t.amount)}</div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-tx-id]').forEach(row => {
+          row.addEventListener('click', () => {
+            const tx = state.transactions.find(x => x.id === row.dataset.txId);
+            if (!tx) return;
+            if (confirm('この記録を削除して残高を元に戻しますか？')) {
+              deleteTransaction(tx.id);
+            }
+          });
+        });
+      }
+
+      /* Transaction Operations */
+      function deleteTransaction(txId) {
+        const idx = state.transactions.findIndex(t => t.id === txId);
+        if (idx === -1) return;
+        const tx = state.transactions[idx];
+        const amt = Number(tx.amount) || 0;
+
+        if (tx.type === 'expense') {
+          const acc = state.accounts.find(a => a.id === tx.accountId);
+          if (acc) {
+            if (acc.type === 'credit') acc.balance = Math.max(0, acc.balance - amt);
+            else acc.balance += amt;
+          }
+        } else if (tx.type === 'income') {
+          const acc = state.accounts.find(a => a.id === tx.accountId);
+          if (acc) acc.balance -= amt;
+        } else if (tx.type === 'transfer') {
+          const fromAcc = state.accounts.find(a => a.id === tx.fromAccountId);
+          const toAcc = state.accounts.find(a => a.id === tx.toAccountId);
+          if (fromAcc) fromAcc.balance += amt;
+          if (toAcc) {
+            if (toAcc.type === 'credit') toAcc.balance += amt;
+            else toAcc.balance -= amt;
+          }
+        }
+
+        state.transactions.splice(idx, 1);
+        saveState();
+        renderAll();
+        showToast('記録を削除しました');
+      }
+
+      /* Modal Helpers */
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      /* Record Transaction Modal Logic */
+      function renderTxFormUI() {
+        document.querySelectorAll('.seg-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.txType === currentTxType);
+        });
+
+        const catWrap = document.getElementById('tx-cat-wrap');
+        const accWrap = document.getElementById('tx-account-wrap');
+        const trWrap = document.getElementById('tx-transfer-wrap');
+        const accSelect = document.getElementById('tx-account');
+        const fromSelect = document.getElementById('tx-from');
+        const toSelect = document.getElementById('tx-to');
+
+        if (currentTxType === 'transfer') {
+          catWrap.style.display = 'none';
+          accWrap.style.display = 'none';
+          trWrap.style.display = 'block';
+
+          const nonCredit = state.accounts.filter(a => a.type !== 'credit');
+          fromSelect.innerHTML = nonCredit.map(a =>
+            `<option value="${a.id}">${escapeHtml(a.name)}（¥${formatYen(a.balance)}）</option>`
+          ).join('');
+          toSelect.innerHTML = state.accounts.map(a =>
+            `<option value="${a.id}">${escapeHtml(a.name)}${a.type === 'credit' ? '（未払精算）' : ''}</option>`
+          ).join('');
+
+          if (state.accounts.length > 1) {
+            toSelect.selectedIndex = 1;
+          }
+          updateTransferHint();
+        } else {
+          catWrap.style.display = 'block';
+          accWrap.style.display = 'block';
+          trWrap.style.display = 'none';
+
+          const cats = currentTxType === 'expense' ? EXPENSE_CATS : INCOME_CATS;
+          if (!cats.includes(selectedCategory)) selectedCategory = cats[0];
+
+          const chipContainer = document.getElementById('tx-cat-chips');
+          chipContainer.innerHTML = cats.map(c =>
+            `<button type="button" class="select-chip ${c === selectedCategory ? 'active' : ''}" data-cat="${c}">${c}</button>`
+          ).join('');
+
+          chipContainer.querySelectorAll('[data-cat]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectedCategory = btn.dataset.cat;
+              chipContainer.querySelectorAll('[data-cat]').forEach(b =>
+                b.classList.toggle('active', b.dataset.cat === selectedCategory)
+              );
+            });
+          });
+
+          document.getElementById('tx-account-label').textContent =
+            currentTxType === 'expense' ? '支払い方法' : '入金先の口座';
+
+          const availableAccounts = currentTxType === 'income'
+            ? state.accounts.filter(a => a.type !== 'credit')
+            : state.accounts;
+
+          accSelect.innerHTML = availableAccounts.map(a =>
+            `<option value="${a.id}">${escapeHtml(a.name)}（${a.type === 'credit' ? '未払 ¥' : '¥'}${formatYen(a.balance)}）</option>`
+          ).join('');
+        }
+      }
+
+      function updateTransferHint() {
+        const toId = document.getElementById('tx-to').value;
+        const toAcc = state.accounts.find(a => a.id === toId);
+        const hint = document.getElementById('tx-transfer-hint');
+        if (toAcc && toAcc.type === 'credit') {
+          hint.textContent = '※クレジットカードの引き落とし精算として、移動元から減算し未払い額を減らします。';
+        } else {
+          hint.textContent = '※月間の収支には含めず、口座間の残高移動・チャージのみを行います。';
+        }
+      }
+
+      document.getElementById('tx-to').addEventListener('change', updateTransferHint);
+
+      document.getElementById('open-tx-btn').addEventListener('click', () => {
+        currentTxType = 'expense';
+        selectedCategory = EXPENSE_CATS[0];
+        document.getElementById('tx-amount').value = '';
+        document.getElementById('tx-memo').value = '';
+        document.getElementById('tx-date').value = todayStr();
+        renderTxFormUI();
+        openModal('modal-tx');
+      });
+
+      document.querySelectorAll('.seg-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentTxType = tab.dataset.txType;
+          renderTxFormUI();
+        });
+      });
+
+      document.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById('tx-amount');
+          const cur = Number(input.value) || 0;
+          input.value = cur + Number(btn.dataset.add);
+        });
+      });
+
+      document.getElementById('tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = Math.round(Number(document.getElementById('tx-amount').value));
+        if (!amount || amount <= 0) {
+          showToast('正しい金額を入力してください');
+          return;
+        }
+        const date = document.getElementById('tx-date').value || todayStr();
+        const memo = document.getElementById('tx-memo').value.trim();
+
+        if (currentTxType === 'transfer') {
+          if (state.accounts.length < 2) {
+            showToast('移動先の支払い方法を先に追加してください');
+            return;
+          }
+          const fromId = document.getElementById('tx-from').value;
+          const toId = document.getElementById('tx-to').value;
+          if (!fromId || !toId || fromId === toId) {
+            showToast('移動元と移動先は別の口座を選んでください');
+            return;
+          }
+          const fromAcc = state.accounts.find(a => a.id === fromId);
+          const toAcc = state.accounts.find(a => a.id === toId);
+          if (!fromAcc || !toAcc) return;
+
+          fromAcc.balance -= amount;
+          if (toAcc.type === 'credit') {
+            toAcc.balance = Math.max(0, toAcc.balance - amount);
+          } else {
+            toAcc.balance += amount;
+          }
+
+          state.transactions.push({
+            id: uid('tx'),
+            type: 'transfer',
+            amount,
+            fromAccountId: fromId,
+            toAccountId: toId,
+            date,
+            memo,
+            createdAt: Date.now()
+          });
+        } else {
+          const accountId = document.getElementById('tx-account').value;
+          const acc = state.accounts.find(a => a.id === accountId);
+          if (!acc) return;
+
+          if (currentTxType === 'expense') {
+            if (acc.type === 'credit') acc.balance += amount;
+            else acc.balance -= amount;
+          } else {
+            acc.balance += amount;
+          }
+
+          state.transactions.push({
+            id: uid('tx'),
+            type: currentTxType,
+            amount,
+            category: selectedCategory,
+            accountId,
+            date,
+            memo,
+            createdAt: Date.now()
+          });
+        }
+
+        const [y, m] = date.split('-').map(Number);
+        if (y && m) {
+          viewYear = y;
+          viewMonth = m;
+        }
+
+        saveState();
+        renderAll();
+        closeModal('modal-tx');
+        showToast('記録しました');
+      });
+
+      /* Add Account Modal */
+      function updateAccTypeHint() {
+        const type = document.getElementById('acc-type').value;
+        const label = document.getElementById('acc-init-label');
+        const hint = document.getElementById('acc-type-hint');
+        if (type === 'credit') {
+          label.textContent = '現在の未払い額（円）';
+          hint.textContent = 'クレジットカードの未引き落とし額を入力（なければ0円）。実質残高から自動で差し引かれます。';
+        } else {
+          label.textContent = '現在の残高（円）';
+          hint.textContent = '現在の残高を入力してください（0円のままでもOK）。';
+        }
+      }
+
+      document.getElementById('acc-type').addEventListener('change', updateAccTypeHint);
+
+      function openAddAccountModal() {
+        document.getElementById('acc-name').value = '';
+        document.getElementById('acc-type').value = 'bank';
+        document.getElementById('acc-balance').value = '0';
+        updateAccTypeHint();
+        openModal('modal-add-account');
+      }
+
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('acc-name').value = btn.dataset.preset;
+          document.getElementById('acc-type').value = btn.dataset.type;
+          updateAccTypeHint();
+          document.getElementById('acc-balance').focus();
+        });
+      });
+
+      document.getElementById('add-account-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('acc-name').value.trim();
+        const type = document.getElementById('acc-type').value;
+        let balance = Math.round(Number(document.getElementById('acc-balance').value) || 0);
+        if (!name) return;
+        if (type === 'credit' && balance < 0) balance = 0;
+
+        state.accounts.push({
+          id: uid('acc'),
+          name,
+          type,
+          balance
+        });
+
+        saveState();
+        renderAll();
+        closeModal('modal-add-account');
+        showToast(`「${name}」を追加しました`);
+      });
+
+      /* Edit Account Modal */
+      function openEditAccountModal(acc) {
+        document.getElementById('edit-acc-id').value = acc.id;
+        document.getElementById('edit-acc-name').value = acc.name;
+        document.getElementById('edit-acc-balance').value = acc.balance;
+
+        const isCredit = acc.type === 'credit';
+        document.getElementById('edit-acc-bal-label').textContent =
+          isCredit ? '現在の未払い利用額（円）' : '現在の残高（円）';
+        document.getElementById('edit-acc-hint').textContent =
+          isCredit
+            ? '請求明細に合わせて未払い額を直接修正できます。'
+            : '実際の残高に合わせて直接修正できます（履歴には残りません）。';
+
+        const delBtn = document.getElementById('delete-account-btn');
+        delBtn.style.display = state.accounts.length > 1 ? 'block' : 'none';
+
+        openModal('modal-edit-account');
+      }
+
+      document.getElementById('edit-account-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('edit-acc-id').value;
+        const acc = state.accounts.find(a => a.id === id);
+        if (!acc) return;
+        const name = document.getElementById('edit-acc-name').value.trim();
+        let balance = Math.round(Number(document.getElementById('edit-acc-balance').value) || 0);
+        if (acc.type === 'credit' && balance < 0) balance = 0;
+
+        if (name) acc.name = name;
+        acc.balance = balance;
+
+        saveState();
+        renderAll();
+        closeModal('modal-edit-account');
+        showToast('残高を更新しました');
+      });
+
+      document.getElementById('delete-account-btn').addEventListener('click', () => {
+        const id = document.getElementById('edit-acc-id').value;
+        if (state.accounts.length <= 1) return;
+        const acc = state.accounts.find(a => a.id === id);
+        if (!acc) return;
+        if (!confirm(`「${acc.name}」を削除しますか？（過去の履歴は残ります）`)) return;
+
+        state.accounts = state.accounts.filter(a => a.id !== id);
+        saveState();
+        renderAll();
+        closeModal('modal-edit-account');
+        showToast('削除しました');
+      });
+
+      /* Goal Modal */
+      function renderGoalAccountCheckboxes(selectedIds) {
+        const list = document.getElementById('goal-accounts-list');
+        list.innerHTML = state.accounts.map(a => `
+          <label class="checkbox-item">
+            <input type="checkbox" value="${a.id}" ${selectedIds.includes(a.id) ? 'checked' : ''} />
+            <span>${escapeHtml(a.name)}（${a.type === 'credit' ? '未払 ' : ''}¥${formatYen(a.balance)}）</span>
+          </label>
+        `).join('');
+      }
+
+      document.getElementById('goal-scope-mode').addEventListener('change', (e) => {
+        document.getElementById('goal-accounts-wrap').style.display =
+          e.target.value === 'selected' ? 'block' : 'none';
+      });
+
+      function openGoalModal(goal = null) {
+        document.getElementById('goal-modal-title').textContent = goal ? '目標を編集' : '欲しいもの目標を設定';
+        document.getElementById('goal-id').value = goal ? goal.id : '';
+        document.getElementById('goal-name').value = goal ? goal.name : '';
+        document.getElementById('goal-target').value = goal ? goal.target : '';
+        const mode = goal ? (goal.scopeMode || 'all') : 'all';
+        document.getElementById('goal-scope-mode').value = mode;
+        document.getElementById('goal-accounts-wrap').style.display = mode === 'selected' ? 'block' : 'none';
+
+        const defaultIds = goal && Array.isArray(goal.accountIds)
+          ? goal.accountIds
+          : state.accounts.filter(a => a.type !== 'credit').map(a => a.id);
+        renderGoalAccountCheckboxes(defaultIds);
+
+        document.getElementById('delete-goal-btn').style.display = goal ? 'block' : 'none';
+        openModal('modal-goal');
+      }
+
+      document.getElementById('add-goal-btn').addEventListener('click', () => openGoalModal());
+
+      document.getElementById('goal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('goal-id').value;
+        const name = document.getElementById('goal-name').value.trim();
+        const target = Math.round(Number(document.getElementById('goal-target').value));
+        const scopeMode = document.getElementById('goal-scope-mode').value;
+        const accountIds = Array.from(document.querySelectorAll('#goal-accounts-list input:checked')).map(el => el.value);
+
+        if (!name || !target || target <= 0) return;
+
+        if (id) {
+          const g = state.goals.find(x => x.id === id);
+          if (g) {
+            g.name = name;
+            g.target = target;
+            g.scopeMode = scopeMode;
+            g.accountIds = accountIds;
+          }
+        } else {
+          const newGoal = { id: uid('goal'), name, target, scopeMode, accountIds };
+          state.goals.push(newGoal);
+          state.activeGoalId = newGoal.id;
+        }
+
+        saveState();
+        renderAll();
+        closeModal('modal-goal');
+        showToast('目標を保存しました');
+      });
+
+      document.getElementById('delete-goal-btn').addEventListener('click', () => {
+        const id = document.getElementById('goal-id').value;
+        if (!id) return;
+        if (!confirm('この目標を削除しますか？')) return;
+        state.goals = state.goals.filter(g => g.id !== id);
+        if (state.activeGoalId === id) {
+          state.activeGoalId = state.goals.length ? state.goals[0].id : null;
+        }
+        saveState();
+        renderAll();
+        closeModal('modal-goal');
+        showToast('目標を削除しました');
+      });
+
+      /* Settings Modal */
+      function openSettingsModal() {
+        document.getElementById('setting-wage').value = state.hourlyWage || '';
+        openModal('modal-settings');
+      }
+
+      document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
+
+      document.getElementById('settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.hourlyWage = Math.max(0, Math.round(Number(document.getElementById('setting-wage').value) || 0));
+        saveState();
+        renderGoals();
+        closeModal('modal-settings');
+        showToast('設定を保存しました');
+      });
+
+      document.getElementById('export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `manekan_backup_${todayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('バックアップを保存しました');
+      });
+
+      document.getElementById('import-btn').addEventListener('click', () => {
+        document.getElementById('import-file').click();
+      });
+
+      document.getElementById('import-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || !Array.isArray(parsed.accounts) || parsed.accounts.length === 0) {
+              throw new Error('invalid');
+            }
+            state = {
+              accounts: parsed.accounts,
+              goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+              activeGoalId: parsed.activeGoalId || null,
+              transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+              hourlyWage: Number(parsed.hourlyWage) || 0
+            };
+            saveState();
+            renderAll();
+            closeModal('modal-settings');
+            showToast('データを復元しました');
+          } catch (err) {
+            showToast('ファイル形式が正しくありません');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('reset-all-btn').addEventListener('click', () => {
+        if (!confirm('口座・目標・履歴をすべて削除して初期状態に戻しますか？')) return;
+        state = getDefaultState();
+        saveState();
+        renderAll();
+        closeModal('modal-settings');
+        showToast('初期化しました');
+      });
+
+      /* Month Navigation */
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        viewMonth--;
+        if (viewMonth < 1) { viewMonth = 12; viewYear--; }
+        renderBreakdown();
+        renderHistory();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        viewMonth++;
+        if (viewMonth > 12) { viewMonth = 1; viewYear++; }
+        renderBreakdown();
+        renderHistory();
+      });
+
+      initAppIcons();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
